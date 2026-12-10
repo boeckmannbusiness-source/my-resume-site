@@ -7,7 +7,9 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Imprint from "./pages/Imprint";
-import RefomaPrivacy from "./pages/RefomaPrivacy";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import { privacyDocuments } from "./content/refomaPrivacy";
+import { captainBeanPrivacyDocuments } from "./content/captainBeanPrivacy";
 
 const queryClient = new QueryClient();
 
@@ -21,7 +23,16 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/imprint" element={<Imprint />} />
-            <Route path="/games/refoma/data-privacy" element={<RefomaPrivacy />} />
+            <Route
+              path="/games/refoma/data-privacy"
+              element={<PrivacyPolicyPage product="REFOMA Pro" documents={privacyDocuments} />}
+            />
+            <Route
+              path="/games/captain-bean/data-privacy"
+              element={
+                <PrivacyPolicyPage product="Captain Bean" documents={captainBeanPrivacyDocuments} />
+              }
+            />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

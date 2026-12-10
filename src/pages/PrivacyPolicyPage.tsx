@@ -5,9 +5,9 @@ import Footer from "@/components/Footer";
 import {
   defaultPrivacyLanguage,
   fallbackPrivacyLanguage,
-  privacyDocuments,
   privacyLanguages,
   type PrivacyBlock,
+  type PrivacyDocument,
   type PrivacyLanguageCode,
 } from "@/content/refomaPrivacy";
 
@@ -88,26 +88,30 @@ const renderBlock = (block: PrivacyBlock, index: number) => {
   }
 };
 
-const RefomaPrivacy = () => {
+interface PrivacyPolicyPageProps {
+  product: string;
+  documents: Partial<Record<PrivacyLanguageCode, PrivacyDocument>>;
+}
+
+const PrivacyPolicyPage = ({ product, documents }: PrivacyPolicyPageProps) => {
   const [selectedLanguage, setSelectedLanguage] =
     useState<PrivacyLanguageCode>(defaultPrivacyLanguage);
 
-  const policy =
-    privacyDocuments[selectedLanguage] ?? privacyDocuments[fallbackPrivacyLanguage]!;
+  const policy = documents[selectedLanguage] ?? documents[fallbackPrivacyLanguage]!;
   const language = privacyLanguages.find((entry) => entry.code === selectedLanguage)!;
-  const isFallback = !privacyDocuments[selectedLanguage];
+  const isFallback = !documents[selectedLanguage];
 
   useEffect(() => {
     const previousTitle = document.title;
     document.title = policy.title;
-    document.documentElement.lang = privacyDocuments[selectedLanguage]
+    document.documentElement.lang = documents[selectedLanguage]
       ? selectedLanguage
       : fallbackPrivacyLanguage;
 
     return () => {
       document.title = previousTitle;
     };
-  }, [policy, selectedLanguage]);
+  }, [policy, selectedLanguage, documents]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -127,7 +131,7 @@ const RefomaPrivacy = () => {
       </header>
 
       <main className="container mx-auto max-w-3xl px-6 pt-32 pb-20">
-        <p className="text-sm uppercase tracking-[0.2em] text-accent mb-4">REFOMA Pro</p>
+        <p className="text-sm uppercase tracking-[0.2em] text-accent mb-4">{product}</p>
         <h1 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mb-3">
           {policy.title}
         </h1>
@@ -144,7 +148,7 @@ const RefomaPrivacy = () => {
         >
           {privacyLanguages.map((entry) => {
             const isActive = entry.code === selectedLanguage;
-            const isAvailable = Boolean(privacyDocuments[entry.code]);
+            const isAvailable = Boolean(documents[entry.code]);
 
             return (
               <button
@@ -208,4 +212,4 @@ const RefomaPrivacy = () => {
   );
 };
 
-export default RefomaPrivacy;
+export default PrivacyPolicyPage;
