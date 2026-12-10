@@ -44,24 +44,7 @@ const de: PrivacyDocument = {
       slug: "welche-daten",
       title: "Welche Daten verarbeitet die App?",
       blocks: [
-        { type: "h3", text: "3.1 Spielername" },
-        {
-          type: "p",
-          text: "Beim Start eines neuen Spiels kannst du freiwillig einen Namen für deinen Spielstand eingeben.",
-        },
-        {
-          type: "ul",
-          items: [
-            "Die Eingabe ist freiwillig.",
-            "Das Feld kann leer bleiben.",
-            "Der Name wird als Bestandteil deines lokalen Spielstands gespeichert.",
-          ],
-        },
-        {
-          type: "p",
-          text: "Wir empfehlen, keinen vollständigen echten Namen oder andere persönliche Informationen einzugeben.",
-        },
-        { type: "h3", text: "3.2 Spielstände" },
+        { type: "h3", text: "3.1 Spielstände" },
         {
           type: "p",
           text: "Die App speichert deinen Spielverlauf lokal auf deinem Gerät. Dazu gehören beispielsweise:",
@@ -69,7 +52,6 @@ const de: PrivacyDocument = {
         {
           type: "ul",
           items: [
-            "Spielername",
             "Spielfortschritt und Ergebnisse",
             "Punkte und virtuelles Guthaben, sofern im Spiel vorhanden",
             "Weitere Spielinformationen",
@@ -79,7 +61,7 @@ const de: PrivacyDocument = {
           type: "p",
           text: "Diese Daten werden ausschließlich gespeichert, damit du dein Spiel später fortsetzen kannst.",
         },
-        { type: "h3", text: "3.3 Einstellungen" },
+        { type: "h3", text: "3.2 Einstellungen" },
         {
           type: "p",
           text: "Ebenfalls lokal gespeichert werden deine Spieleinstellungen, beispielsweise:",
@@ -94,7 +76,7 @@ const de: PrivacyDocument = {
             "Anzeigeoptionen",
           ],
         },
-        { type: "h3", text: "3.4 Technische Anzeigeinformationen" },
+        { type: "h3", text: "3.3 Technische Anzeigeinformationen" },
         {
           type: "p",
           text: "Zur Anpassung der Benutzeroberfläche verwendet die App bestimmte technische Informationen, beispielsweise Bildschirmgröße, Bildschirmorientierung, den verfügbaren Anzeigebereich und die Höhe der virtuellen Tastatur.",
@@ -103,10 +85,10 @@ const de: PrivacyDocument = {
           type: "p",
           text: "Diese Informationen werden ausschließlich lokal für die Darstellung verwendet und nicht an uns übertragen.",
         },
-        { type: "h3", text: "3.5 Lokale Nutzungsdiagnose" },
+        { type: "h3", text: "3.4 Lokale Nutzungsdiagnose" },
         {
           type: "p",
-          text: "Die Erfassung ist standardmäßig aktiviert und lässt sich in den Einstellungen der App deaktivieren; die gespeicherten Daten können dort jederzeit zurückgesetzt werden. Die App zählt lokal auf deinem Gerät App-Starts, Spielstarts und geladene Spielstände, jeweils mit Zeitstempel. Diese Daten werden ausschließlich auf dem Gerät gespeichert und nicht übertragen.",
+          text: "Eine lokale Nutzungsdiagnose ist derzeit nicht aktiv. Sobald diese Funktion eingeführt wird, zählt die App App-Starts, Spielstarts und geladene Spielstände lokal auf deinem Gerät, jeweils mit Zeitstempel. Diese Daten werden ausschließlich auf dem Gerät gespeichert und nicht übertragen. Vor der Einführung aktualisieren wir diese Datenschutzerklärung.",
         },
       ],
     },
@@ -156,16 +138,7 @@ const de: PrivacyDocument = {
         },
         {
           type: "p",
-          text: "Es werden keine Nutzungsprofile erstellt und keine Spiel- oder Nutzerdaten ohne deine Veranlassung an Dritte weitergegeben. Die freiwillige Nutzung des Feedback-Formulars ist in Abschnitt 5.1 beschrieben.",
-        },
-        { type: "h3", text: "5.1 Feedback-Formular (Notion)" },
-        {
-          type: "p",
-          text: "Die Übermittlung erfolgt auf Grundlage deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit durch Nichtnutzung des Formulars widerrufen; die Rechtmäßigkeit der bis dahin erfolgten Übermittlung bleibt unberührt.",
-        },
-        {
-          type: "p",
-          text: "Eingesendete Nachrichten werden bei Notion gespeichert, bis die Anfrage bearbeitet ist, längstens 3 Monate, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen, und danach gelöscht.",
+          text: "Es werden keine Nutzungsprofile erstellt und keine Spiel- oder Nutzerdaten ohne deine Veranlassung an Dritte weitergegeben.",
         },
       ],
     },
@@ -188,10 +161,6 @@ const de: PrivacyDocument = {
         },
         {
           type: "p",
-          text: "Diagnosedaten lassen sich in den Einstellungen zurücksetzen; die Ein/Aus-Entscheidung bleibt dabei als Einstellung erhalten.",
-        },
-        {
-          type: "p",
           text: "Da wir keine Spielstände oder Nutzerdaten auf eigenen Servern speichern, existiert bei uns keine zusätzliche Kopie, die separat gelöscht werden müsste.",
         },
       ],
@@ -207,7 +176,7 @@ const de: PrivacyDocument = {
         },
         {
           type: "p",
-          text: "Eine Übermittlung dieser Informationen an uns findet nicht statt. Wir erhalten dadurch keine Kenntnis von deinem Spielernamen, deinen Spielständen oder deinem Spielverhalten.",
+          text: "Eine Übermittlung dieser Informationen an uns findet nicht statt. Wir erhalten dadurch keine Kenntnis von deinen Spielständen oder deinem Spielverhalten.",
         },
         {
           type: "p",
@@ -345,24 +314,7 @@ const en: PrivacyDocument = {
       slug: "data-processed",
       title: "Data Processed by the App",
       blocks: [
-        { type: "h3", text: "3.1 Player Name" },
-        {
-          type: "p",
-          text: "When starting a new game, you may optionally enter a name for your save.",
-        },
-        {
-          type: "ul",
-          items: [
-            "Providing a name is voluntary.",
-            "The field may be left empty.",
-            "The name is stored as part of your local game save.",
-          ],
-        },
-        {
-          type: "p",
-          text: "We recommend not entering your full real name or other personal information.",
-        },
-        { type: "h3", text: "3.2 Game Saves" },
+        { type: "h3", text: "3.1 Game Saves" },
         {
           type: "p",
           text: "The app stores your game progress locally on your device, including:",
@@ -370,7 +322,6 @@ const en: PrivacyDocument = {
         {
           type: "ul",
           items: [
-            "Player name",
             "Game progress and results",
             "Scores and virtual currency, if the game uses them",
             "Other game-related information",
@@ -380,7 +331,7 @@ const en: PrivacyDocument = {
           type: "p",
           text: "This data is stored solely to allow you to continue your game later.",
         },
-        { type: "h3", text: "3.3 Settings" },
+        { type: "h3", text: "3.2 Settings" },
         {
           type: "p",
           text: "Your game settings are also stored locally, for example:",
@@ -395,7 +346,7 @@ const en: PrivacyDocument = {
             "Display options",
           ],
         },
-        { type: "h3", text: "3.4 Technical Display Information" },
+        { type: "h3", text: "3.3 Technical Display Information" },
         {
           type: "p",
           text: "To adapt the user interface, the app uses certain technical information, such as screen size, screen orientation, the available display area and the height of the virtual keyboard.",
@@ -404,10 +355,10 @@ const en: PrivacyDocument = {
           type: "p",
           text: "This information is used only locally for display purposes and is not transmitted to us.",
         },
-        { type: "h3", text: "3.5 Local Usage Diagnostics" },
+        { type: "h3", text: "3.4 Local Usage Diagnostics" },
         {
           type: "p",
-          text: "Collection is enabled by default and can be disabled in the app settings; the stored data can be reset there at any time. The app locally counts app launches, game starts and loaded saves on your device, each with a timestamp. This data is stored exclusively on the device and is not transmitted.",
+          text: "Local usage diagnostics are not active at present. Once this feature is introduced, the app will count app launches, game starts and loaded saves locally on your device, each with a timestamp. This data is stored exclusively on the device and is not transmitted. We will update this privacy policy before the feature is introduced.",
         },
       ],
     },
@@ -457,16 +408,7 @@ const en: PrivacyDocument = {
         },
         {
           type: "p",
-          text: "No user profiles are created, and no game or user data is shared with third parties without your action. Voluntary use of the feedback form is described in section 5.1.",
-        },
-        { type: "h3", text: "5.1 Feedback Form (Notion)" },
-        {
-          type: "p",
-          text: "The transfer is based on your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time by not using the form; the lawfulness of the transfer up to that point remains unaffected.",
-        },
-        {
-          type: "p",
-          text: "Submitted messages are stored in Notion until the request has been processed, for no longer than 3 months, unless statutory retention obligations require otherwise, and are deleted afterwards.",
+          text: "No user profiles are created, and no game or user data is shared with third parties without your action.",
         },
       ],
     },
@@ -489,10 +431,6 @@ const en: PrivacyDocument = {
         },
         {
           type: "p",
-          text: "Diagnostic data can be reset in the settings; the on/off choice is retained as a setting.",
-        },
-        {
-          type: "p",
           text: "Because we do not store saves or user data on our own servers, we hold no additional copy that would need to be deleted separately.",
         },
       ],
@@ -508,7 +446,7 @@ const en: PrivacyDocument = {
         },
         {
           type: "p",
-          text: "This information is not transmitted to us. We therefore do not learn your player name, your saves or your in-game behaviour.",
+          text: "This information is not transmitted to us. We therefore do not learn your saves or your in-game behaviour.",
         },
         {
           type: "p",
@@ -649,24 +587,7 @@ const fr: PrivacyDocument = {
       slug: "quelles-donnees",
       title: "Quelles données l'application traite-t-elle ?",
       blocks: [
-        { type: "h3", text: "3.1 Nom du joueur" },
-        {
-          type: "p",
-          text: "Lorsque vous démarrez une nouvelle partie, vous pouvez facultativement saisir un nom pour votre sauvegarde.",
-        },
-        {
-          type: "ul",
-          items: [
-            "La saisie est facultative.",
-            "Le champ peut rester vide.",
-            "Le nom est enregistré dans votre sauvegarde locale.",
-          ],
-        },
-        {
-          type: "p",
-          text: "Nous vous recommandons de ne pas saisir votre nom réel complet ni d'autres informations personnelles.",
-        },
-        { type: "h3", text: "3.2 Sauvegardes" },
+        { type: "h3", text: "3.1 Sauvegardes" },
         {
           type: "p",
           text: "L'application enregistre localement votre progression sur votre appareil, notamment :",
@@ -674,7 +595,6 @@ const fr: PrivacyDocument = {
         {
           type: "ul",
           items: [
-            "Nom du joueur",
             "Progression et résultats du jeu",
             "Points et crédits virtuels, si le jeu en utilise",
             "Autres informations de jeu",
@@ -684,7 +604,7 @@ const fr: PrivacyDocument = {
           type: "p",
           text: "Ces données sont enregistrées uniquement pour vous permettre de reprendre votre partie plus tard.",
         },
-        { type: "h3", text: "3.3 Paramètres" },
+        { type: "h3", text: "3.2 Paramètres" },
         {
           type: "p",
           text: "Vos paramètres de jeu sont également enregistrés localement, par exemple :",
@@ -699,7 +619,7 @@ const fr: PrivacyDocument = {
             "Options d'affichage",
           ],
         },
-        { type: "h3", text: "3.4 Informations techniques d'affichage" },
+        { type: "h3", text: "3.3 Informations techniques d'affichage" },
         {
           type: "p",
           text: "Pour adapter l'interface, l'application utilise certaines informations techniques, par exemple la taille de l'écran, l'orientation de l'écran, la zone d'affichage disponible et la hauteur du clavier virtuel.",
@@ -708,10 +628,10 @@ const fr: PrivacyDocument = {
           type: "p",
           text: "Ces informations sont utilisées uniquement localement pour l'affichage et ne nous sont pas transmises.",
         },
-        { type: "h3", text: "3.5 Diagnostic d'utilisation local" },
+        { type: "h3", text: "3.4 Diagnostic d'utilisation local" },
         {
           type: "p",
-          text: "La collecte est activée par défaut et peut être désactivée dans les paramètres de l'application ; les données enregistrées peuvent y être réinitialisées à tout moment. L'application compte localement sur votre appareil les lancements de l'application, les débuts de partie et les sauvegardes chargées, chacun avec un horodatage. Ces données sont stockées exclusivement sur l'appareil et ne sont pas transmises.",
+          text: "Le diagnostic d'utilisation local n'est pas actif pour l'instant. Dès que cette fonction sera introduite, l'application comptera localement sur votre appareil les lancements de l'application, les lancements de partie et les sauvegardes chargées, chacun avec un horodatage. Ces données sont stockées exclusivement sur l'appareil et ne sont pas transmises. Nous mettrons à jour la présente politique de confidentialité avant l'introduction de la fonction.",
         },
       ],
     },
@@ -761,16 +681,7 @@ const fr: PrivacyDocument = {
         },
         {
           type: "p",
-          text: "Aucun profil utilisateur n'est créé et aucune donnée de jeu ou donnée utilisateur n'est communiquée à des tiers sans votre intervention. L'utilisation facultative du formulaire de feedback est décrite à la section 5.1.",
-        },
-        { type: "h3", text: "5.1 Formulaire de feedback (Notion)" },
-        {
-          type: "p",
-          text: "La transmission repose sur votre consentement (art. 6, par. 1, point a, du RGPD). Vous pouvez le retirer à tout moment en n'utilisant pas le formulaire ; la licéité de la transmission effectuée jusqu'à ce moment reste inchangée.",
-        },
-        {
-          type: "p",
-          text: "Les messages envoyés sont conservés chez Notion jusqu'au traitement de la demande, pour une durée maximale de 3 mois, sauf obligation légale de conservation contraire, puis supprimés.",
+          text: "Aucun profil utilisateur n'est créé et aucune donnée de jeu ou donnée utilisateur n'est communiquée à des tiers sans votre intervention.",
         },
       ],
     },
@@ -793,10 +704,6 @@ const fr: PrivacyDocument = {
         },
         {
           type: "p",
-          text: "Les données de diagnostic peuvent être réinitialisées dans les paramètres ; le choix activé/désactivé est conservé en tant que paramètre.",
-        },
-        {
-          type: "p",
           text: "Comme nous ne stockons aucune sauvegarde ni donnée utilisateur sur nos propres serveurs, nous ne détenons aucune copie supplémentaire nécessitant une suppression distincte.",
         },
       ],
@@ -812,7 +719,7 @@ const fr: PrivacyDocument = {
         },
         {
           type: "p",
-          text: "Ces informations ne nous sont pas transmises. Nous ne recevons donc aucune information concernant votre nom de joueur, vos sauvegardes ou votre comportement dans le jeu.",
+          text: "Ces informations ne nous sont pas transmises. Nous ne recevons donc aucune information concernant vos sauvegardes ou votre comportement dans le jeu.",
         },
         {
           type: "p",
@@ -942,24 +849,7 @@ const it: PrivacyDocument = {
       slug: "quali-dati",
       title: "Quali dati tratta l'app?",
       blocks: [
-        { type: "h3", text: "3.1 Nome del giocatore" },
-        {
-          type: "p",
-          text: "Quando inizi una nuova partita puoi inserire facoltativamente un nome per il tuo salvataggio.",
-        },
-        {
-          type: "ul",
-          items: [
-            "L'inserimento è facoltativo.",
-            "Il campo può restare vuoto.",
-            "Il nome viene salvato come parte del salvataggio locale.",
-          ],
-        },
-        {
-          type: "p",
-          text: "Ti consigliamo di non inserire il tuo nome reale completo o altre informazioni personali.",
-        },
-        { type: "h3", text: "3.2 Salvataggi" },
+        { type: "h3", text: "3.1 Salvataggi" },
         {
           type: "p",
           text: "L'app salva localmente i progressi di gioco sul tuo dispositivo, ad esempio:",
@@ -967,7 +857,6 @@ const it: PrivacyDocument = {
         {
           type: "ul",
           items: [
-            "Nome del giocatore",
             "Progressi e risultati di gioco",
             "Punti e valuta virtuale, se il gioco la utilizza",
             "Altre informazioni di gioco",
@@ -977,7 +866,7 @@ const it: PrivacyDocument = {
           type: "p",
           text: "Questi dati vengono salvati solo per permetterti di riprendere la partita in seguito.",
         },
-        { type: "h3", text: "3.3 Impostazioni" },
+        { type: "h3", text: "3.2 Impostazioni" },
         {
           type: "p",
           text: "Anche le impostazioni di gioco vengono salvate localmente, ad esempio:",
@@ -992,7 +881,7 @@ const it: PrivacyDocument = {
             "Opzioni di visualizzazione",
           ],
         },
-        { type: "h3", text: "3.4 Informazioni tecniche di visualizzazione" },
+        { type: "h3", text: "3.3 Informazioni tecniche di visualizzazione" },
         {
           type: "p",
           text: "Per adattare l'interfaccia, l'app utilizza alcune informazioni tecniche, ad esempio dimensioni dello schermo, orientamento, area di visualizzazione disponibile e altezza della tastiera virtuale.",
@@ -1001,10 +890,10 @@ const it: PrivacyDocument = {
           type: "p",
           text: "Queste informazioni vengono usate solo localmente per la visualizzazione e non vengono trasmesse a noi.",
         },
-        { type: "h3", text: "3.5 Diagnostica d'uso locale" },
+        { type: "h3", text: "3.4 Diagnostica d'uso locale" },
         {
           type: "p",
-          text: "La raccolta è attiva per impostazione predefinita e può essere disattivata nelle impostazioni dell'app; i dati salvati possono essere azzerati lì in qualsiasi momento. L'app conta localmente sul dispositivo gli avvii dell'app, gli avvii di partita e i salvataggi caricati, ciascuno con data e ora. Questi dati vengono salvati esclusivamente sul dispositivo e non vengono trasmessi.",
+          text: "La diagnostica d'uso locale al momento non è attiva. Non appena questa funzione sarà introdotta, l'app conterà localmente sul tuo dispositivo avvii dell'app, avvii di partita e salvataggi caricati, ciascuno con data e ora. Questi dati vengono salvati esclusivamente sul dispositivo e non vengono trasmessi. Aggiorneremo la presente informativa prima dell'introduzione della funzione.",
         },
       ],
     },
@@ -1054,16 +943,7 @@ const it: PrivacyDocument = {
         },
         {
           type: "p",
-          text: "Non vengono creati profili utente e nessun dato di gioco o dato dell'utente viene condiviso con terze parti senza un tuo intervento. L'uso facoltativo del modulo di feedback è descritto nella sezione 5.1.",
-        },
-        { type: "h3", text: "5.1 Modulo di feedback (Notion)" },
-        {
-          type: "p",
-          text: "La trasmissione avviene sulla base del tuo consenso (art. 6, par. 1, lett. a, GDPR). Puoi revocarlo in qualsiasi momento non utilizzando il modulo; la liceità della trasmissione avvenuta fino a quel momento resta invariata.",
-        },
-        {
-          type: "p",
-          text: "I messaggi inviati vengono conservati presso Notion fino alla gestione della richiesta, per un massimo di 3 mesi, salvo obblighi legali di conservazione, e poi cancellati.",
+          text: "Non vengono creati profili utente e nessun dato di gioco o dato dell'utente viene condiviso con terze parti senza un tuo intervento.",
         },
       ],
     },
@@ -1086,10 +966,6 @@ const it: PrivacyDocument = {
         },
         {
           type: "p",
-          text: "I dati di diagnostica si possono azzerare nelle impostazioni; la scelta attivo/disattivo resta salvata come impostazione.",
-        },
-        {
-          type: "p",
           text: "Poiché non salviamo salvataggi o dati utente su nostri server, non esiste presso di noi una copia aggiuntiva da eliminare separatamente.",
         },
       ],
@@ -1105,7 +981,7 @@ const it: PrivacyDocument = {
         },
         {
           type: "p",
-          text: "Queste informazioni non ci vengono trasmesse. Non veniamo quindi a conoscenza del tuo nome del giocatore, dei tuoi salvataggi o del tuo comportamento di gioco.",
+          text: "Queste informazioni non ci vengono trasmesse. Non veniamo quindi a conoscenza dei tuoi salvataggi o del tuo comportamento di gioco.",
         },
         {
           type: "p",
@@ -1246,24 +1122,7 @@ const es: PrivacyDocument = {
       slug: "que-datos",
       title: "¿Qué datos trata la app?",
       blocks: [
-        { type: "h3", text: "3.1 Nombre del jugador" },
-        {
-          type: "p",
-          text: "Al empezar una partida nueva puedes introducir, de forma voluntaria, un nombre para tu partida guardada.",
-        },
-        {
-          type: "ul",
-          items: [
-            "La introducción es voluntaria.",
-            "El campo puede quedar vacío.",
-            "El nombre se guarda como parte de tu partida guardada local.",
-          ],
-        },
-        {
-          type: "p",
-          text: "Te recomendamos no introducir tu nombre real completo ni otros datos personales.",
-        },
-        { type: "h3", text: "3.2 Partidas guardadas" },
+        { type: "h3", text: "3.1 Partidas guardadas" },
         {
           type: "p",
           text: "La app guarda tu progreso localmente en tu dispositivo, por ejemplo:",
@@ -1271,7 +1130,6 @@ const es: PrivacyDocument = {
         {
           type: "ul",
           items: [
-            "Nombre del jugador",
             "Progreso y resultados",
             "Puntos y moneda virtual, si el juego la utiliza",
             "Otra información del juego",
@@ -1281,7 +1139,7 @@ const es: PrivacyDocument = {
           type: "p",
           text: "Estos datos se guardan solo para que puedas continuar tu partida más tarde.",
         },
-        { type: "h3", text: "3.3 Ajustes" },
+        { type: "h3", text: "3.2 Ajustes" },
         {
           type: "p",
           text: "Tus ajustes de juego también se guardan localmente, por ejemplo:",
@@ -1296,7 +1154,7 @@ const es: PrivacyDocument = {
             "Opciones de visualización",
           ],
         },
-        { type: "h3", text: "3.4 Información técnica de visualización" },
+        { type: "h3", text: "3.3 Información técnica de visualización" },
         {
           type: "p",
           text: "Para adaptar la interfaz, la app usa cierta información técnica, como el tamaño de pantalla, la orientación, el área de visualización disponible y la altura del teclado virtual.",
@@ -1305,10 +1163,10 @@ const es: PrivacyDocument = {
           type: "p",
           text: "Esta información se usa solo localmente para la visualización y no se transmite a nosotros.",
         },
-        { type: "h3", text: "3.5 Diagnóstico de uso local" },
+        { type: "h3", text: "3.4 Diagnóstico de uso local" },
         {
           type: "p",
-          text: "El registro está activado por defecto y puede desactivarse en los ajustes de la app; los datos guardados pueden restablecerse allí en cualquier momento. La app cuenta localmente en tu dispositivo inicios de la app, inicios de partida y partidas guardadas cargadas, cada uno con fecha y hora. Estos datos se guardan exclusivamente en el dispositivo y no se transmiten.",
+          text: "El diagnóstico de uso local no está activo por ahora. En cuanto se introduzca esta función, la app contará localmente en tu dispositivo inicios de la app, inicios de partida y partidas guardadas cargadas, cada uno con fecha y hora. Estos datos se guardan exclusivamente en el dispositivo y no se transmiten. Actualizaremos esta política de privacidad antes de introducir la función.",
         },
       ],
     },
@@ -1358,16 +1216,7 @@ const es: PrivacyDocument = {
         },
         {
           type: "p",
-          text: "No se crean perfiles de usuario ni se comparten datos del juego o de los usuarios con terceros sin tu intervención. El uso voluntario del formulario de comentarios se describe en el apartado 5.1.",
-        },
-        { type: "h3", text: "5.1 Formulario de comentarios (Notion)" },
-        {
-          type: "p",
-          text: "La transmisión se basa en tu consentimiento (art. 6, apartado 1, letra a, RGPD). Puedes retirarlo en cualquier momento dejando de utilizar el formulario; la licitud de la transmisión realizada hasta ese momento no se verá afectada.",
-        },
-        {
-          type: "p",
-          text: "Los mensajes enviados se almacenan en Notion hasta que se tramite la solicitud, durante un máximo de 3 meses, salvo que existan obligaciones legales de conservación, y después se eliminan.",
+          text: "No se crean perfiles de usuario ni se comparten datos del juego o de los usuarios con terceros sin tu intervención.",
         },
       ],
     },
@@ -1390,10 +1239,6 @@ const es: PrivacyDocument = {
         },
         {
           type: "p",
-          text: "Los datos de diagnóstico se pueden restablecer en los ajustes; la decisión de activar o desactivar se conserva como ajuste.",
-        },
-        {
-          type: "p",
           text: "Como no guardamos partidas ni datos de usuario en servidores propios, no existe en nosotros una copia adicional que haya que eliminar por separado.",
         },
       ],
@@ -1409,7 +1254,7 @@ const es: PrivacyDocument = {
         },
         {
           type: "p",
-          text: "Esta información no se nos transmite. Por tanto, no conocemos tu nombre de jugador, tus partidas guardadas ni tu comportamiento en el juego.",
+          text: "Esta información no se nos transmite. Por tanto, no conocemos tus partidas guardadas ni tu comportamiento en el juego.",
         },
         {
           type: "p",
