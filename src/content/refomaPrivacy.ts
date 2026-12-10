@@ -1566,4 +1566,4 @@ export const privacyDocuments: Partial<Record<PrivacyLanguageCode, PrivacyDocume
 export const fallbackPrivacyLanguage: PrivacyLanguageCode = "de";
 
 /** Language the privacy page opens with; the client-side switcher can change it. */
-export const defaultPrivacyLanguage: PrivacyLanguageCode = "de";
+export const defaultPrivacyLanguage: PrivacyLanguageCode = "en";
