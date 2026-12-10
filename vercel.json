@@ -20,6 +20,10 @@
     {
       "source": "/games/refoma/data-privacy",
       "destination": "/index.html"
+    },
+    {
+      "source": "/games/captain-bean/data-privacy",
+      "destination": "/index.html"
     }
   ]
 }
