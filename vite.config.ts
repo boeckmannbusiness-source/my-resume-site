@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
+import { execFile } from "node:child_process";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 import keystaticConfig from "./keystatic.config";
@@ -66,6 +67,53 @@ function keystaticLocalApi(): Plugin {
   };
 }
 
+/**
+ * Dev-only: rebuild src/data/blog-index.json whenever files under
+ * src/content/posts change (e.g. saved from Keystatic). Vite then reloads the
+ * blog index module, so /blog shows new or changed posts without a restart.
+ */
+function blogIndexWatcher(): Plugin {
+  return {
+    name: "blog-index-watcher",
+    apply: "serve",
+    configureServer(server) {
+      const scriptPath = path.resolve(__dirname, "scripts/build-blog-index.mjs");
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      let building = false;
+      let queued = false;
+
+      const runBuild = () => {
+        if (building) {
+          queued = true;
+          return;
+        }
+        building = true;
+        execFile(process.execPath, [scriptPath], { cwd: __dirname }, (error, stdout, stderr) => {
+          building = false;
+          if (error) {
+            server.config.logger.error(
+              `blog-index rebuild failed: ${stderr || error.message}`
+            );
+          } else if (stdout.trim()) {
+            server.config.logger.info(stdout.trim());
+          }
+          if (queued) {
+            queued = false;
+            runBuild();
+          }
+        });
+      };
+
+      server.watcher.on("all", (_event, file) => {
+        const relative = path.relative(__dirname, file).split(path.sep).join("/");
+        if (!relative.startsWith("src/content/posts/")) return;
+        clearTimeout(timer);
+        timer = setTimeout(runBuild, 200);
+      });
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   server: {
@@ -75,6 +123,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     keystaticLocalApi(),
+    blogIndexWatcher(),
     mode === "development" && componentTagger(),
   ].filter(Boolean),
   resolve: {
