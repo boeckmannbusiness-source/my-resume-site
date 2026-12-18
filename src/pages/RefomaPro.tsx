@@ -5,6 +5,7 @@ import {
   BookOpen,
   ChevronDown,
   ChevronRight,
+  ExternalLink,
   Landmark,
   Newspaper,
   Sparkles,
@@ -28,6 +29,7 @@ import {
   REFOMA_IMAGES,
   REFOMA_MANUAL_URL,
   REFOMA_OG_IMAGE,
+  REFOMA_PLAY_STORE_URL,
 } from "@/config/games";
 
 const featureIcons: Record<FeatureIconKey, typeof Trophy> = {
@@ -137,16 +139,25 @@ const RefomaPro = () => {
                     </a>
                   </Button>
 
+                  <Button
+                    asChild
+                    size="lg"
+                    variant="outline"
+                    className="rounded-none border-foreground/40 bg-background px-5 text-foreground hover:bg-secondary hover:text-foreground"
+                  >
+                    <a
+                      href={REFOMA_PLAY_STORE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <ExternalLink aria-hidden="true" />
+                      {content.hero.storeCta}
+                    </a>
+                  </Button>
+
                   <span className="inline-flex items-center gap-2 border border-border bg-secondary/60 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/85">
                     <span className="h-1.5 w-1.5 bg-accent" aria-hidden="true" />
                     {content.hero.statusPill}
-                  </span>
-
-                  <span
-                    aria-disabled="true"
-                    className="inline-flex cursor-not-allowed select-none items-center border border-dashed border-border bg-secondary/30 px-4 py-2.5 text-sm font-medium text-muted-foreground"
-                  >
-                    {content.hero.storePlaceholder}
                   </span>
                 </div>
               </div>
@@ -415,6 +426,21 @@ const RefomaPro = () => {
                   >
                     <BookOpen aria-hidden="true" />
                     {content.cta.manualCta}
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="rounded-none border-primary-foreground/35 bg-transparent px-5 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+                >
+                  <a
+                    href={REFOMA_PLAY_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ExternalLink aria-hidden="true" />
+                    {content.cta.storeCta}
                   </a>
                 </Button>
                 <span className="inline-flex items-center gap-2 border border-primary-foreground/25 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-primary-foreground/85">

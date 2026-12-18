@@ -2,7 +2,9 @@ import type { Language } from "@/contexts/LanguageContext";
 
 /** Central place for external URLs and SEO constants of the games section. */
 export const SITE_URL = "https://julianboeckmann.de";
-export const REFOMA_MANUAL_URL = "https://manual.refoma-pro.de";
+export const REFOMA_MANUAL_URL = "https://refoma-pro-handbook.boeckmann-business.workers.dev/";
+export const REFOMA_PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=de.jbgames.refomapro";
 export const GOAL_RUSH_URL = "https://goal-rush-idle.lovable.app/";
 
 export const GAMES_PATH = "/games";

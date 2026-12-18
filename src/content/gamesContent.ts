@@ -1,7 +1,9 @@
 import {
   GAMES_CANONICAL,
   REFOMA_CANONICAL,
+  REFOMA_MANUAL_URL,
   REFOMA_OG_IMAGE,
+  REFOMA_PLAY_STORE_URL,
   SITE_URL,
   type ContentLanguage,
   type ScreenshotKey,
@@ -61,7 +63,7 @@ export interface RefomaContent {
     subline: string;
     manualCta: string;
     statusPill: string;
-    storePlaceholder: string;
+    storeCta: string;
     screenshotAlt: string;
     facts: string[];
   };
@@ -119,6 +121,7 @@ export interface RefomaContent {
     title: string;
     text: string;
     manualCta: string;
+    storeCta: string;
     status: string;
   };
   structuredData: {
@@ -136,7 +139,7 @@ const en: {
     seo: {
       title: "Games & Experiments | Julian Böckmann",
       description:
-        "Games and experiments I build on the side: REFOMA Pro, a retro football manager in development, and Goal Rush, a hyper casual idle soccer app.",
+        "Games and experiments I build on the side: REFOMA Pro, a retro football manager available on Google Play, and Goal Rush, a hyper casual idle soccer app.",
       imageAlt: "REFOMA Pro feature graphic with pixel logo and game screens",
     },
     backToHome: "Back to home",
@@ -149,7 +152,7 @@ const en: {
       name: "REFOMA Pro",
       description:
         "Retro football manager in pixel look: squad, tactics, transfers, youth, stadium and board across five fictional game worlds.",
-      tags: ["In development", "Android – coming soon", "Pixel Art", "Football Manager"],
+      tags: ["In development", "On Google Play", "Pixel Art", "Football Manager"],
       cta: "View REFOMA Pro",
       iconAlt: "REFOMA Pro app icon: pixel-art football goal with a ball and the letter R",
     },
@@ -167,7 +170,7 @@ const en: {
     seo: {
       title: "REFOMA Pro – Retro Football Manager | Julian Böckmann",
       description:
-        "REFOMA Pro is a retro football manager in pixel look: squad, tactics, transfers, youth, stadium and board across five fictional worlds. Android release in preparation.",
+        "REFOMA Pro is a retro football manager in pixel look: squad, tactics, transfers, youth, stadium and board across five fictional worlds. Available now on Google Play for Android.",
       imageAlt: "REFOMA Pro feature graphic showing the pixel logo and three game screens",
     },
     breadcrumb: {
@@ -176,13 +179,13 @@ const en: {
       current: "REFOMA Pro",
     },
     hero: {
-      badges: ["In development", "Android – coming soon"],
+      badges: ["In development", "Android – available"],
       h1: "REFOMA Pro – Retro Football Manager",
       subline:
         "A pixel-look management simulation: squad, tactics, transfers, youth, stadium and board — with career and endless modes across five game worlds.",
       manualCta: "Open the player manual",
-      statusPill: "Android release in preparation",
-      storePlaceholder: "Soon on Google Play",
+      statusPill: "Now available on Google Play",
+      storeCta: "Get it on Google Play",
       screenshotAlt:
         "REFOMA Pro matchday screen with fixtures and results in pixel-art style",
       facts: ["5 game worlds", "5 languages", "Career & endless", "Pixel art"],
@@ -320,7 +323,7 @@ const en: {
         {
           question: "Which devices can I play it on?",
           answerBefore:
-            "REFOMA Pro is currently in development. An Android release is in preparation; a date has not been confirmed yet.",
+            "REFOMA Pro is available for Android on Google Play. Development is ongoing.",
         },
         {
           question: "Which languages is the game available in?",
@@ -334,14 +337,14 @@ const en: {
         },
         {
           question: "Where can I find the manual and rules?",
-          answerBefore: "The manual and rules are available in the player manual at ",
-          linkLabel: "manual.refoma-pro.de",
+          answerBefore: "The manual and rules are available in the ",
+          linkLabel: "player manual",
           answerAfter: ".",
         },
         {
           question: "When will the game be released?",
           answerBefore:
-            "There is no confirmed release date yet. Development is ongoing.",
+            "REFOMA Pro is available now for Android on Google Play. Development continues with updates.",
         },
       ],
     },
@@ -350,7 +353,8 @@ const en: {
       title: "All rules, screens and mechanics",
       text: "Every screen, rule and mechanic is documented in the player manual.",
       manualCta: "Open the player manual",
-      status: "Android release in preparation",
+      storeCta: "Get it on Google Play",
+      status: "Now available on Google Play",
     },
     structuredData: {
       genre: ["Retro Football Manager", "Football Manager", "Management Simulation"],
@@ -368,7 +372,7 @@ const de: {
     seo: {
       title: "Spiele & Experimente | Julian Böckmann",
       description:
-        "Spiele und Experimente, die ich nebenbei entwickle: REFOMA Pro, ein Retro-Fußballmanager in Entwicklung, und Goal Rush, eine Hyper-Casual-Idle-Fußball-App.",
+        "Spiele und Experimente, die ich nebenbei entwickle: REFOMA Pro, ein Retro-Fußballmanager bei Google Play, und Goal Rush, eine Hyper-Casual-Idle-Fußball-App.",
       imageAlt: "REFOMA-Pro-Feature-Grafik mit Pixel-Logo und Spielbildschirmen",
     },
     backToHome: "Zurück zur Startseite",
@@ -381,7 +385,7 @@ const de: {
       name: "REFOMA Pro",
       description:
         "Retro-Fußballmanager im Pixel-Look: Kader, Taktik, Transfers, Jugend, Stadion und Vorstand in fünf fiktiven Spielwelten.",
-      tags: ["In Entwicklung", "Android – in Vorbereitung", "Pixel-Art", "Fußballmanager"],
+      tags: ["In Entwicklung", "Bei Google Play", "Pixel-Art", "Fußballmanager"],
       cta: "REFOMA Pro ansehen",
       iconAlt: "REFOMA-Pro-App-Icon: Pixel-Art-Fußballtor mit Ball und dem Buchstaben R",
     },
@@ -399,7 +403,7 @@ const de: {
     seo: {
       title: "REFOMA Pro – Retro-Fußballmanager | Julian Böckmann",
       description:
-        "REFOMA Pro ist ein Retro-Fußballmanager im Pixel-Look: Kader, Taktik, Transfers, Jugend, Stadion und Vorstand in fünf Spielwelten. Android-Release in Vorbereitung.",
+        "REFOMA Pro ist ein Retro-Fußballmanager im Pixel-Look: Kader, Taktik, Transfers, Jugend, Stadion und Vorstand in fünf Spielwelten. Jetzt für Android bei Google Play verfügbar.",
       imageAlt: "REFOMA-Pro-Feature-Grafik mit Pixel-Logo und drei Spielbildschirmen",
     },
     breadcrumb: {
@@ -408,13 +412,13 @@ const de: {
       current: "REFOMA Pro",
     },
     hero: {
-      badges: ["In Entwicklung", "Android – in Vorbereitung"],
+      badges: ["In Entwicklung", "Android – verfügbar"],
       h1: "REFOMA Pro – der Retro-Fußballmanager",
       subline:
         "Manager-Simulation im Pixel-Look: Kader, Taktik, Transfers, Jugend, Stadion und Vorstand – mit Karriere- und Endlos-Modus in fünf Spielwelten.",
       manualCta: "Zum Spielerhandbuch",
-      statusPill: "Android-Release in Vorbereitung",
-      storePlaceholder: "Bald im Google Play Store",
+      statusPill: "Jetzt bei Google Play verfügbar",
+      storeCta: "Bei Google Play ansehen",
       screenshotAlt:
         "REFOMA Pro Spieltag-Ansicht mit Paarungen und Ergebnissen im Pixel-Look",
       facts: ["5 Spielwelten", "5 Sprachen", "Karriere & Endlos", "Pixel-Art"],
@@ -553,7 +557,7 @@ const de: {
         {
           question: "Auf welchen Geräten kann ich es spielen?",
           answerBefore:
-            "REFOMA Pro ist derzeit in Entwicklung. Ein Android-Release ist in Vorbereitung; ein Termin steht noch nicht fest.",
+            "REFOMA Pro ist für Android bei Google Play verfügbar. Die Entwicklung läuft weiter.",
         },
         {
           question: "In welchen Sprachen ist das Spiel verfügbar?",
@@ -567,15 +571,14 @@ const de: {
         },
         {
           question: "Wo finde ich Anleitung und Regeln?",
-          answerBefore:
-            "Die Anleitung und die Regeln stehen im Spielerhandbuch unter ",
-          linkLabel: "manual.refoma-pro.de",
+          answerBefore: "Die Anleitung und die Regeln stehen im ",
+          linkLabel: "Spielerhandbuch",
           answerAfter: ".",
         },
         {
           question: "Wann erscheint das Spiel?",
           answerBefore:
-            "Ein bestätigter Erscheinungstermin steht noch nicht fest. Die Entwicklung läuft.",
+            "REFOMA Pro ist ab sofort für Android bei Google Play verfügbar. Die Entwicklung läuft mit Updates weiter.",
         },
       ],
     },
@@ -584,7 +587,8 @@ const de: {
       title: "Alle Regeln, Bildschirme und Mechanismen",
       text: "Alle Regeln, Spielbildschirme und Mechanismen sind im Spielerhandbuch dokumentiert.",
       manualCta: "Zum Spielerhandbuch",
-      status: "Android-Release in Vorbereitung",
+      storeCta: "Bei Google Play ansehen",
+      status: "Jetzt bei Google Play verfügbar",
     },
     structuredData: {
       genre: ["Retro-Fußballmanager", "Fußballmanager", "Managementsimulation"],
@@ -610,8 +614,10 @@ export function buildRefomaJsonLd(language: ContentLanguage) {
     description: content.hero.subline,
     genre: content.structuredData.genre,
     inLanguage: content.structuredData.inLanguage,
+    gamePlatform: ["Android"],
     image: REFOMA_OG_IMAGE,
     url: REFOMA_CANONICAL,
+    sameAs: [REFOMA_PLAY_STORE_URL],
     author: {
       "@type": "Person",
       name: "Julian Böckmann",
@@ -631,7 +637,9 @@ export function buildRefomaJsonLd(language: ContentLanguage) {
       name: item.question,
       acceptedAnswer: {
         "@type": "Answer",
-        text: `${item.answerBefore}${item.linkLabel ?? ""}${item.answerAfter ?? ""}`,
+        text: item.linkLabel
+          ? `${item.answerBefore}${item.linkLabel} (${REFOMA_MANUAL_URL})${item.answerAfter ?? ""}`
+          : `${item.answerBefore}${item.answerAfter ?? ""}`,
       },
     })),
   };
