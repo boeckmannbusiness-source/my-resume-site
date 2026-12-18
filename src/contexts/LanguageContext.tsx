@@ -1,6 +1,18 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
-type Language = "en" | "de";
+export type Language = "en" | "de";
+
+const STORAGE_KEY = "jb-language";
+
+const getInitialLanguage = (): Language => {
+  if (typeof window === "undefined") return "en";
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    return stored === "de" || stored === "en" ? stored : "en";
+  } catch {
+    return "en";
+  }
+};
 
 interface LanguageContextType {
   language: Language;
@@ -13,6 +25,7 @@ const translations = {
     // Nav
     "nav.about": "About",
     "nav.projects": "Projects",
+    "nav.games": "Games",
     "nav.experience": "Experience",
     "nav.skills": "Skills",
     "nav.services": "Services",
@@ -96,6 +109,12 @@ const translations = {
     "projects.goalrush.title": "Goal Rush",
     "projects.goalrush.desc": "Hyper casual idle soccer app",
     "projects.goalrush.badge": "Soon as Android App available",
+    "projects.refoma.title": "REFOMA Pro",
+    "projects.refoma.desc": "Retro football manager in pixel look — squad, tactics, transfers, youth, stadium and board across five fictional game worlds.",
+    "projects.refoma.tag": "Retro Football Manager",
+    "projects.refoma.status": "In Development",
+    "projects.refoma.cta": "View REFOMA Pro",
+    "projects.refoma.imageAlt": "REFOMA Pro feature graphic with pixel logo and game screens",
     "projects.quatschkind.title": "Quatschkind",
     "projects.quatschkind.desc": "AI generated online shop for toys (completely for free with open source tools)",
     "projects.more.title": "More to Come",
@@ -164,6 +183,7 @@ const translations = {
     // Nav
     "nav.about": "Über mich",
     "nav.projects": "Projekte",
+    "nav.games": "Spiele",
     "nav.experience": "Erfahrung",
     "nav.skills": "Fähigkeiten",
     "nav.services": "Leistungen",
@@ -234,6 +254,12 @@ const translations = {
     "projects.goalrush.title": "Goal Rush",
     "projects.goalrush.desc": "Hyper-Casual Idle-Fußball-App",
     "projects.goalrush.badge": "Demnächst als Android App verfügbar",
+    "projects.refoma.title": "REFOMA Pro",
+    "projects.refoma.desc": "Retro-Fußballmanager im Pixel-Look — Kader, Taktik, Transfers, Jugend, Stadion und Vorstand in fünf fiktiven Spielwelten.",
+    "projects.refoma.tag": "Retro-Fußballmanager",
+    "projects.refoma.status": "In Entwicklung",
+    "projects.refoma.cta": "REFOMA Pro ansehen",
+    "projects.refoma.imageAlt": "REFOMA-Pro-Feature-Grafik mit Pixel-Logo und Spielbildschirmen",
     "projects.quatschkind.title": "Quatschkind",
     "projects.quatschkind.desc": "KI-generierter Online-Shop für Spielzeug (vollständig kostenlos mit Open-Source-Tools)",
     "projects.more.title": "Mehr in Kürze",
@@ -303,7 +329,16 @@ const translations = {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState<Language>("en");
+  const [language, setLanguage] = useState<Language>(getInitialLanguage);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, language);
+    } catch {
+      // Storage can be unavailable (private mode); the in-memory state still works.
+    }
+    document.documentElement.lang = language;
+  }, [language]);
 
   const t = (key: string): string => {
     return translations[language][key as keyof typeof translations.en] || key;

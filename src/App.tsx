@@ -10,6 +10,8 @@ import Imprint from "./pages/Imprint";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import { privacyDocuments } from "./content/refomaPrivacy";
 import { captainBeanPrivacyDocuments } from "./content/captainBeanPrivacy";
+import Games from "./pages/Games";
+import RefomaPro from "./pages/RefomaPro";
 
 const queryClient = new QueryClient();
 
@@ -33,6 +35,8 @@ const App = () => (
                 <PrivacyPolicyPage product="Captain Bean" documents={captainBeanPrivacyDocuments} />
               }
             />
+            <Route path="/games" element={<Games />} />
+            <Route path="/games/refoma-pro" element={<RefomaPro />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

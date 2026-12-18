@@ -13,6 +13,8 @@ const BUILD_DIR = path.join(__dirname, '../dist');
 const ROUTES = [
   '/',
   '/imprint',
+  '/games',
+  '/games/refoma-pro',
   '/games/refoma/data-privacy',
   '/games/captain-bean/data-privacy',
 ];
@@ -45,6 +47,9 @@ async function prerenderPage(browser, url, outputPath) {
   
   try {
     await page.goto(url, { waitUntil: 'networkidle0', timeout: 30000 });
+    // Give React effects (document title, meta tags, JSON-LD) time to settle.
+    await page.waitForFunction(() => document.readyState === 'complete');
+    await new Promise((resolve) => setTimeout(resolve, 150));
     const html = await page.content();
     
     const dir = path.dirname(outputPath);
@@ -104,8 +109,19 @@ async function prerender() {
         headless: chromium.headless,
       });
     } else {
+      const localExecutable = [
+        process.env.PUPPETEER_EXECUTABLE_PATH,
+        'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+        'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+        '/usr/bin/google-chrome',
+        '/usr/bin/chromium',
+        '/usr/bin/chromium-browser',
+        '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+      ].find((candidate) => candidate && fs.existsSync(candidate));
+
       browser = await puppeteer.launch({
         headless: true,
+        ...(localExecutable ? { executablePath: localExecutable } : {}),
         args: ['--no-sandbox', '--disable-setuid-sandbox']
       });
     }
@@ -133,7 +149,12 @@ async function prerender() {
     process.exit(1);
   } finally {
     if (server) {
-      server.kill('SIGTERM');
+      if (process.platform === 'win32') {
+        // On Windows npm spawns a child process; kill the whole tree.
+        spawn('taskkill', ['/pid', String(server.pid), '/T', '/F'], { stdio: 'ignore' });
+      } else {
+        server.kill('SIGTERM');
+      }
     }
   }
 }

@@ -12,5 +12,7 @@ Allow: /
 
 User-agent: *
 Allow: /
+Allow: /games
+Allow: /games/refoma-pro
 
 Sitemap: https://julianboeckmann.de/sitemap.xml
