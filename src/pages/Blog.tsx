@@ -25,7 +25,7 @@ const Blog = () => {
               className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
               <ArrowLeft size={16} />
-              {t("impressum.back")}
+              {t("imprint.back")}
             </Link>
             <LanguageToggle />
           </div>
@@ -100,7 +100,7 @@ const Blog = () => {
             className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:opacity-70 transition-opacity link-underline"
           >
             <ArrowLeft size={16} />
-            {t("impressum.back")}
+            {t("imprint.back")}
           </Link>
         </div>
       </main>

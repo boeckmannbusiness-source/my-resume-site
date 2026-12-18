@@ -12,26 +12,22 @@ const Footer = () => {
           <p className="text-sm text-muted-foreground">
             © {currentYear} Julian Böckmann. {t("footer.rights")}
           </p>
-          <div className="flex items-center gap-6">
-            <Link
-              to="/services"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors link-underline"
-            >
-              {t("nav.services")}
-            </Link>
+          <div className="flex items-center gap-4">
             <Link
               to="/blog"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors link-underline"
+              className="text-sm hover:text-foreground transition-colors"
             >
               {t("nav.blog")}
             </Link>
-            <Link
-              to="/impressum"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors link-underline"
+            <a
+              href="/imprint"
+              className="text-sm hover:text-foreground transition-colors"
             >
-              {t("footer.impressum")}
-            </Link>
-            <p className="text-sm text-muted-foreground">{t("footer.crafted")}</p>
+              {t("imprint.link")}
+            </a>
+            <p className="text-sm text-muted-foreground">
+              {t("footer.crafted")}
+            </p>
           </div>
         </div>
       </div>

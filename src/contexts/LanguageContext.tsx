@@ -1,6 +1,18 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
-type Language = "en" | "de";
+export type Language = "en" | "de";
+
+const STORAGE_KEY = "jb-language";
+
+const getInitialLanguage = (): Language => {
+  if (typeof window === "undefined") return "en";
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    return stored === "de" || stored === "en" ? stored : "en";
+  } catch {
+    return "en";
+  }
+};
 
 interface LanguageContextType {
   language: Language;
@@ -13,6 +25,7 @@ const translations = {
     // Nav
     "nav.about": "About",
     "nav.projects": "Projects",
+    "nav.games": "Games",
     "nav.experience": "Experience",
     "nav.skills": "Skills",
     "nav.services": "Services",
@@ -44,8 +57,37 @@ const translations = {
     "about.competency.personality.desc": "Adventurer (ISFP-A) — View my 16 Personalities profile →",
     "about.cta": "Let's connect",
     
-    // Experience
-    "experience.label": "Career",
+    // Services
+    "services.label": "Freelance",
+    "services.title": "Work With Me",
+    "services.intro": "Independent performance marketing expertise — from hands-on campaign management to fractional leadership and pro-bono support for non-profits.",
+    "services.cta": "Get in touch",
+    "services.ads.title": "Google Ads Management",
+    "services.ads.short": "Hands-on campaign management for SMEs and e-commerce brands in DACH.",
+    "services.audit.title": "Performance Audits",
+    "services.audit.short": "Deep-dive audits of accounts, tracking, and agency work.",
+    "services.challenger.title": "Agency Challenger",
+    "services.challenger.short": "Independent second opinion on your current agency setup.",
+    "services.fractional.title": "Fractional Head of Performance",
+    "services.fractional.short": "Part-time strategic leadership for scaling companies.",
+    "services.ngo.title": "Google Ad Grants for NGOs",
+    "services.ngo.short": "Pro-bono and discounted support to help non-profits get the most out of their Ad Grant.",
+    "services.akku": "Google Ads, PLA & Retargeting",
+    "services.akku.desc": "Orchestrating end-to-end performance marketing strategy, boosting multi-channel growth for B2C/B2B e-commerce platforms in DACH. Increased qualified leads by 32% within 6 months. Managing €1M+ marketing budget and leading a team of 5 specialists.",
+    "services.visable": "SEO, Display & Social Ads",
+    "services.visable.desc": "Spearheaded a 17-member team delivering Google Ads, PLA, and retargeting services for B2B SMEs across DACH. Achieved 22% increase in ROAS and reduced time-to-launch by 25% through standardized processes.",
+    "services.frischepost": "Digital Marketing Channels",
+    "services.frischepost.desc": "Built and scaled digital marketing channels from the ground up, driving 40% YoY growth for a fast-scaling e-commerce startup. Managed six-figure budgets optimizing for LTV/CAC and rapid market penetration.",
+    "services.fitreisen": "Integrated Marketing",
+    "services.fitreisen.desc": "Directed integrated marketing across digital and offline channels. Oversaw SEA, retargeting, affiliation, CRM, and print, maintaining customer engagement during pandemic disruptions.",
+    "services.toolport": "SEA & Amazon Ads Optimization",
+    "services.toolport.desc": "Owned strategic planning and optimization of SEA, retargeting, PLA, and Amazon Ads for B2C/B2B shops in DACH. Increased campaign ROI by 27% through CRO and A/B testing.",
+    "services.philips": "SEM & Programmatic Campaigns",
+    "services.philips.desc": "Coordinated SEM for DACH, launching Amazon Sponsored Search pilots and supporting RTB/programmatic campaigns. Leveraged web analytics to optimize performance and inform growth initiatives.",
+    "services.edreams": "Travel Market Campaigns",
+    "services.edreams.desc": "Managed paid search campaigns for flight search and dynamic packaging, optimizing for ROAS in a competitive travel market.",
+    "services.innogames": "Gaming Industry Marketing",
+    "services.innogames.desc": "Directed user acquisition and retention campaigns for gaming platforms, optimizing for LTV and organic growth.",
     "experience.title": "14+ Years of Experience",
     "experience.akku.desc": "Orchestrating end-to-end performance marketing strategy, boosting multi-channel growth for B2C/B2B e-commerce platforms in DACH. Increased qualified leads by 32% within 6 months. Managing €1M+ marketing budget and leading a team of 5 specialists.",
     "experience.visable.desc": "Spearheaded a 17-member team delivering Google Ads, PLA, and retargeting services for B2B SMEs across DACH. Achieved 22% increase in ROAS and reduced time-to-launch by 25% through standardized processes.",
@@ -68,10 +110,22 @@ const translations = {
     "projects.goalrush.title": "Goal Rush",
     "projects.goalrush.desc": "Hyper casual idle soccer app",
     "projects.goalrush.badge": "Soon as Android App available",
+    "projects.refoma.title": "REFOMA Pro",
+    "projects.refoma.desc": "Retro football manager in pixel look — squad, tactics, transfers, youth, stadium and board across five fictional game worlds.",
+    "projects.refoma.tag": "Retro Football Manager",
+    "projects.refoma.status": "In Development",
+    "projects.refoma.cta": "View REFOMA Pro",
+    "projects.refoma.imageAlt": "REFOMA Pro feature graphic with pixel logo and game screens",
     "projects.quatschkind.title": "Quatschkind",
     "projects.quatschkind.desc": "AI generated online shop for toys (completely for free with open source tools)",
     "projects.more.title": "More to Come",
     "projects.more.desc": "More exciting projects are currently in development. Stay tuned!",
+    "projects.googlead.title": "Google Ad Grants",
+    "projects.googlead.desc": "Managed Google Ad Grants account for non-profit organization, achieving 150% ROI on ad spend and driving qualified volunteer applications.",
+    "projects.agency.title": "Agency Challenging",
+    "projects.agency.desc": "Founded and grew a digital marketing agency from startup to 7-figure revenue, serving 20+ B2B clients across DACH region.",
+    "projects.interim.title": "Interim Head of Performance Marketing",
+    "projects.interim.desc": "Served as Interim Head of Performance Marketing, optimizing marketing spend by 40% and leading a team of 15 specialists during transition period.",
 
     // Skills
     "skills.label": "Expertise",
@@ -109,7 +163,7 @@ const translations = {
     // Footer
     "footer.rights": "All rights reserved.",
     "footer.crafted": "Crafted with care",
-    "footer.impressum": "Imprint",
+    "imprint.link": "Imprint",
 
     // Blog
     "blog.label": "Insights",
@@ -121,81 +175,26 @@ const translations = {
     "blog.loading": "Loading post…",
     "blog.notFound": "Post not found",
 
-    // Impressum
-    "impressum.title": "Imprint",
-    "impressum.back": "Back to Home",
-
-    // Services
-    "services.label": "Freelance",
-    "services.title": "Work With Me",
-    "services.intro": "Independent performance marketing expertise — from hands-on campaign management to fractional leadership and pro-bono support for non-profits.",
-    "services.explore": "Explore all services",
-    "services.page.title": "Freelance Services",
-    "services.page.intro": "14+ years of growth marketing across e-commerce, travel, and gaming. I work with founders, marketing leads, and agencies who want measurable results and an honest second pair of eyes.",
-    "services.cta.text": "Curious if we'd be a good fit? Let's talk.",
-    "services.cta.button": "Get in touch",
-
-    "services.ads.title": "Google Ads Management",
-    "services.ads.short": "Hands-on campaign management for SMEs and e-commerce brands in DACH.",
-    "services.ads.long": "End-to-end management of Search, Shopping, PMax, and YouTube campaigns. I run accounts the way I'd run my own — tight feedback loops, clean tracking, and ROAS-focused budget allocation.",
-    "services.ads.b1": "Search, Shopping & Performance Max",
-    "services.ads.b2": "Feed optimization & PLA strategy",
-    "services.ads.b3": "Conversion tracking & GTM setup",
-    "services.ads.b4": "Monthly reporting & optimization",
-
-    "services.audit.title": "Performance Audits",
-    "services.audit.short": "Deep-dive audits of accounts, tracking, and agency work.",
-    "services.audit.long": "A thorough review of your paid media setup: account structure, bidding, creatives, tracking, attribution, and reporting. You get a prioritized action plan — no fluff.",
-    "services.audit.b1": "Account & campaign structure review",
-    "services.audit.b2": "Tracking & data quality check",
-    "services.audit.b3": "Wasted-spend & quick-win analysis",
-    "services.audit.b4": "Prioritized roadmap with impact estimates",
-
-    "services.challenger.title": "Agency Challenger",
-    "services.challenger.short": "Independent second opinion on your current agency setup.",
-    "services.challenger.long": "Working with an agency and unsure if you're getting value? I provide an unbiased review of strategy, execution, and reporting — so you can hold partners accountable or make a confident change.",
-    "services.challenger.b1": "Agency performance benchmark",
-    "services.challenger.b2": "Contract & fee structure review",
-    "services.challenger.b3": "Reporting & KPI sanity check",
-    "services.challenger.b4": "Stay, switch, or in-house recommendation",
-
-    "services.fractional.title": "Fractional Head of Performance",
-    "services.fractional.short": "Part-time strategic leadership for scaling companies.",
-    "services.fractional.long": "Senior performance marketing leadership without a full-time hire. I plug into your team, set strategy, manage budgets, hire & coach specialists, and drive growth — typically 1–2 days per week.",
-    "services.fractional.b1": "Channel strategy & budget planning",
-    "services.fractional.b2": "Team hiring, coaching & enablement",
-    "services.fractional.b3": "Agency & vendor management",
-    "services.fractional.b4": "Board & leadership reporting",
-
-    "services.ngo.title": "Google Ad Grants for NGOs",
-    "services.ngo.short": "Pro-bono and discounted support to help non-profits get the most out of their Ad Grant.",
-    "services.ngo.long": "Non-profits qualify for up to $10,000/month in free Google Ads. I help NGOs set up, activate, and optimize their Ad Grant accounts to reach more donors, volunteers, and beneficiaries.",
-    "services.ngo.b1": "Ad Grant application & activation",
-    "services.ngo.b2": "Compliance & policy management",
-    "services.ngo.b3": "Campaign setup & conversion tracking",
-    "services.ngo.b4": "Ongoing optimization at reduced rates",
-
-    // Services inquiry form
-    "services.inquiry.label": "Inquiry",
-    "services.inquiry.title": "Start a Conversation",
-    "services.inquiry.intro": "Tell me a bit about your project and I'll get back to you within a few working days.",
-    "services.inquiry.name": "Name",
-    "services.inquiry.name.placeholder": "Your name",
-    "services.inquiry.email": "Email",
-    "services.inquiry.email.placeholder": "you@company.com",
-    "services.inquiry.budget": "Budget (optional)",
-    "services.inquiry.budget.placeholder": "e.g. €5k/month, project-based, flexible",
-    "services.inquiry.message": "Message",
-    "services.inquiry.message.placeholder": "What are you working on and what would you like help with?",
-    "services.inquiry.submit": "Send inquiry",
-    "services.inquiry.success": "Thanks — your inquiry is on its way. I'll get back to you soon.",
-    "services.inquiry.error.invalid": "Please check your entries and try again.",
-    "services.inquiry.error.generic": "Something went wrong. Please try again or email me directly.",
+    // Imprint
+    "imprint.title": "Legal Notice (Impressum)",
+    "imprint.tmg": "Information according to § 5 DDG",
+    "imprint.name": "Julian Böckmann",
+    "imprint.address": "Zum Ausspann 2a, 22419 Hamburg, Germany",
+    "imprint.contact.label": "Contact Info",
+    "imprint.contact.email": "E-Mail:",
+    "imprint.contact.email.value": "moin@julianboeckmann.de",
+    "imprint.vat.label": "VAT Identification",
+    "imprint.vat.text": "Exempt from VAT according to Section 19 of the German Value Added Tax Act (Kleinunternehmerregelung / small business regulation).",
+    "imprint.dispute.label": "Dispute Resolution",
+    "imprint.dispute.text": "We are neither obligated nor willing to participate in dispute resolution proceedings before a consumer arbitration board.",
+    "imprint.lastUpdated": "Last Updated: November 18, 2026",
+    "imprint.back": "Back to Home",
   },
   de: {
     // Nav
     "nav.about": "Über mich",
     "nav.projects": "Projekte",
+    "nav.games": "Spiele",
     "nav.experience": "Erfahrung",
     "nav.skills": "Fähigkeiten",
     "nav.services": "Leistungen",
@@ -227,6 +226,22 @@ const translations = {
     "about.competency.personality.desc": "Abenteurer (ISFP-A) — Mein 16 Personalities Profil ansehen →",
     "about.cta": "Kontakt aufnehmen",
     
+    // Services
+    "services.label": "Freelance",
+    "services.title": "Zusammenarbeit",
+    "services.intro": "Unabhängige Performance-Marketing-Expertise — von operativem Kampagnen-Management bis hin zu fraktionaler Führung und Pro-Bono-Unterstützung für Non-Profits.",
+    "services.cta": "Kontakt aufnehmen",
+    "services.ads.title": "Google Ads Management",
+    "services.ads.short": "Operatives Kampagnen-Management für KMU und E-Commerce-Marken in DACH.",
+    "services.audit.title": "Performance Audits",
+    "services.audit.short": "Tiefgehende Audits von Accounts, Tracking und Agenturarbeit.",
+    "services.challenger.title": "Agentur-Challenger",
+    "services.challenger.short": "Unabhängige Zweitmeinung zu deinem aktuellen Agentur-Setup.",
+    "services.fractional.title": "Fractional Head of Performance",
+    "services.fractional.short": "Strategische Teilzeit-Führung für wachsende Unternehmen.",
+    "services.ngo.title": "Google Ad Grants für NGOs",
+    "services.ngo.short": "Pro-Bono und vergünstigte Unterstützung, damit Non-Profits ihren Ad Grant optimal nutzen.",
+    
     // Experience
     "experience.label": "Karriere",
     "experience.title": "14+ Jahre Erfahrung",
@@ -251,10 +266,22 @@ const translations = {
     "projects.goalrush.title": "Goal Rush",
     "projects.goalrush.desc": "Hyper-Casual Idle-Fußball-App",
     "projects.goalrush.badge": "Demnächst als Android App verfügbar",
+    "projects.refoma.title": "REFOMA Pro",
+    "projects.refoma.desc": "Retro-Fußballmanager im Pixel-Look — Kader, Taktik, Transfers, Jugend, Stadion und Vorstand in fünf fiktiven Spielwelten.",
+    "projects.refoma.tag": "Retro-Fußballmanager",
+    "projects.refoma.status": "In Entwicklung",
+    "projects.refoma.cta": "REFOMA Pro ansehen",
+    "projects.refoma.imageAlt": "REFOMA-Pro-Feature-Grafik mit Pixel-Logo und Spielbildschirmen",
     "projects.quatschkind.title": "Quatschkind",
     "projects.quatschkind.desc": "KI-generierter Online-Shop für Spielzeug (vollständig kostenlos mit Open-Source-Tools)",
     "projects.more.title": "Mehr in Kürze",
     "projects.more.desc": "Weitere spannende Projekte sind derzeit in Entwicklung. Seien Sie gespannt!",
+    "projects.googlead.title": "Google Anzeigen",
+    "projects.googlead.desc": "Verwaltete Google Ad Grants Konto für eine Non-Profit-Organisation, erreichte 150% ROI bei Werbeausgaben und steigerte qualifizierte Freiwilligenbewerbungen.",
+    "projects.agency.title": "Agency Challenging",
+    "projects.agency.desc": "Gegründet und gewachsen eine digitale Marketing-Agentur von Start-up zu 7-stelligen Umsatz, betreute 20+ B2B-Kunden im DACH-Raum.",
+    "projects.interim.title": "Interim Head of Performance Marketing",
+    "projects.interim.desc": "Als Interim Head of Performance Marketing tätig, Marketingausgaben um 40% optimiert und ein Team von 15 Spezialisten während der Übergangsphase geführt.",
 
     // Skills
     "skills.label": "Expertise",
@@ -292,7 +319,7 @@ const translations = {
     // Footer
     "footer.rights": "Alle Rechte vorbehalten.",
     "footer.crafted": "Mit Sorgfalt erstellt",
-    "footer.impressum": "Impressum",
+    "imprint.link": "Impressum",
 
     // Blog
     "blog.label": "Einblicke",
@@ -304,83 +331,36 @@ const translations = {
     "blog.loading": "Beitrag wird geladen…",
     "blog.notFound": "Beitrag nicht gefunden",
 
-    // Impressum
-    "impressum.title": "Impressum",
-    "impressum.back": "Zurück zur Startseite",
-
-    // Services
-    "services.label": "Freelance",
-    "services.title": "Zusammenarbeit",
-    "services.intro": "Unabhängige Performance-Marketing-Expertise — von operativem Kampagnen-Management bis hin zu fraktionaler Führung und Pro-Bono-Unterstützung für Non-Profits.",
-    "services.explore": "Alle Leistungen ansehen",
-    "services.page.title": "Freelance Leistungen",
-    "services.page.intro": "Über 14 Jahre Growth Marketing in E-Commerce, Reise und Gaming. Ich arbeite mit Gründer:innen, Marketing-Leads und Agenturen, die messbare Ergebnisse und einen ehrlichen Blick von außen suchen.",
-    "services.cta.text": "Neugierig, ob wir zusammenpassen? Lass uns sprechen.",
-    "services.cta.button": "Kontakt aufnehmen",
-
-    "services.ads.title": "Google Ads Management",
-    "services.ads.short": "Operatives Kampagnen-Management für KMU und E-Commerce-Marken in DACH.",
-    "services.ads.long": "End-to-End-Management von Search, Shopping, PMax und YouTube-Kampagnen. Ich führe Accounts wie meine eigenen — enge Feedback-Schleifen, sauberes Tracking und ROAS-fokussierte Budgetallokation.",
-    "services.ads.b1": "Search, Shopping & Performance Max",
-    "services.ads.b2": "Feed-Optimierung & PLA-Strategie",
-    "services.ads.b3": "Conversion-Tracking & GTM-Setup",
-    "services.ads.b4": "Monatliches Reporting & Optimierung",
-
-    "services.audit.title": "Performance Audits",
-    "services.audit.short": "Tiefgehende Audits von Accounts, Tracking und Agenturarbeit.",
-    "services.audit.long": "Eine gründliche Analyse deines Paid-Media-Setups: Account-Struktur, Gebotsstrategie, Creatives, Tracking, Attribution und Reporting. Du erhältst einen priorisierten Aktionsplan — ohne Floskeln.",
-    "services.audit.b1": "Account- & Kampagnenstruktur-Review",
-    "services.audit.b2": "Tracking- & Datenqualitäts-Check",
-    "services.audit.b3": "Streuverluste & Quick-Win-Analyse",
-    "services.audit.b4": "Priorisierte Roadmap mit Impact-Schätzung",
-
-    "services.challenger.title": "Agentur-Challenger",
-    "services.challenger.short": "Unabhängige Zweitmeinung zu deinem aktuellen Agentur-Setup.",
-    "services.challenger.long": "Du arbeitest mit einer Agentur und bist unsicher, ob du den vollen Gegenwert bekommst? Ich liefere eine unvoreingenommene Bewertung von Strategie, Umsetzung und Reporting — damit du Partner in die Verantwortung nehmen oder selbstbewusst wechseln kannst.",
-    "services.challenger.b1": "Benchmark der Agenturleistung",
-    "services.challenger.b2": "Vertrags- & Honorarstruktur-Review",
-    "services.challenger.b3": "Reporting- & KPI-Plausibilitätscheck",
-    "services.challenger.b4": "Empfehlung: Bleiben, wechseln oder inhouse",
-
-    "services.fractional.title": "Fractional Head of Performance",
-    "services.fractional.short": "Strategische Teilzeit-Führung für wachsende Unternehmen.",
-    "services.fractional.long": "Senior Performance Marketing Leadership ohne Vollzeit-Einstellung. Ich integriere mich in dein Team, setze Strategie, verwalte Budgets, hire & coache Spezialist:innen und treibe Wachstum — typischerweise 1–2 Tage pro Woche.",
-    "services.fractional.b1": "Kanalstrategie & Budgetplanung",
-    "services.fractional.b2": "Recruiting, Coaching & Enablement",
-    "services.fractional.b3": "Agentur- & Vendor-Management",
-    "services.fractional.b4": "Board- & Geschäftsführungs-Reporting",
-
-    "services.ngo.title": "Google Ad Grants für NGOs",
-    "services.ngo.short": "Pro-Bono und vergünstigte Unterstützung, damit Non-Profits ihren Ad Grant optimal nutzen.",
-    "services.ngo.long": "Gemeinnützige Organisationen qualifizieren sich für bis zu 10.000 USD pro Monat an kostenlosen Google Ads. Ich helfe NGOs, ihre Ad-Grant-Konten einzurichten, zu aktivieren und zu optimieren — für mehr Spender:innen, Freiwillige und Begünstigte.",
-    "services.ngo.b1": "Ad-Grant-Antrag & Aktivierung",
-    "services.ngo.b2": "Compliance- & Policy-Management",
-    "services.ngo.b3": "Kampagnen-Setup & Conversion-Tracking",
-    "services.ngo.b4": "Laufende Optimierung zu reduzierten Konditionen",
-
-    // Services inquiry form
-    "services.inquiry.label": "Anfrage",
-    "services.inquiry.title": "Lass uns sprechen",
-    "services.inquiry.intro": "Erzähl mir kurz von deinem Projekt — ich melde mich innerhalb weniger Werktage.",
-    "services.inquiry.name": "Name",
-    "services.inquiry.name.placeholder": "Dein Name",
-    "services.inquiry.email": "E-Mail",
-    "services.inquiry.email.placeholder": "du@unternehmen.de",
-    "services.inquiry.budget": "Budget (optional)",
-    "services.inquiry.budget.placeholder": "z. B. 5.000 €/Monat, projektbasiert, flexibel",
-    "services.inquiry.message": "Nachricht",
-    "services.inquiry.message.placeholder": "Woran arbeitest du und wobei kann ich unterstützen?",
-    "services.inquiry.submit": "Anfrage senden",
-    "services.inquiry.success": "Danke — deine Anfrage ist unterwegs. Ich melde mich bald.",
-    "services.inquiry.error.invalid": "Bitte überprüfe deine Eingaben und versuche es erneut.",
-    "services.inquiry.error.generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen oder direkt per E-Mail melden.",
+    // Imprint
+    "imprint.title": "Impressum",
+    "imprint.tmg": "Angaben gemäß § 5 DDG",
+    "imprint.name": "Julian Böckmann",
+    "imprint.address": "Zum Ausspann 2a, 22419 Hamburg, Deutschland",
+    "imprint.contact.label": "Kontaktinfo",
+    "imprint.contact.email": "E-Mail:",
+    "imprint.contact.email.value": "moin@julianboeckmann.de",
+    "imprint.vat.label": "Umsatzsteuer-Identifikationsnummer",
+    "imprint.vat.text": "Freistellung von der Umsatzsteuer gemäß § 19 der deutschen Umsatzsteuerordnung (Kleinunternehmerregelung / Kleinunternehmerregelung).",
+    "imprint.dispute.label": "Streitbeilegung",
+    "imprint.dispute.text": "Wir sind weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einem Verbraucherschlichtungsgericht teilzunehmen.",
+    "imprint.lastUpdated": "Zuletzt aktualisiert: 18. November 2026",
+    "imprint.back": "Zurück zur Startseite",
   },
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState<Language>("en");
+  const [language, setLanguage] = useState<Language>(getInitialLanguage);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, language);
+    } catch {
+      // Storage can be unavailable (private mode); the in-memory state still works.
+    }
+    document.documentElement.lang = language;
+  }, [language]);
 
   const t = (key: string): string => {
     return translations[language][key as keyof typeof translations.en] || key;
@@ -396,13 +376,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 export const useLanguage = () => {
   const context = useContext(LanguageContext);
   if (!context) {
-    // Fallback prevents crashes during Fast Refresh when the provider
-    // module is hot-reloaded before consumers re-mount.
-    return {
-      language: "en" as Language,
-      setLanguage: () => {},
-      t: (key: string) => key,
-    };
+    throw new Error("useLanguage must be used within a LanguageProvider");
   }
   return context;
 };

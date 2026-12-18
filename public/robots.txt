@@ -20,5 +20,9 @@ Disallow: /keystatic/
 
 User-agent: *
 Allow: /
+Allow: /games
+Allow: /games/refoma-pro
 Disallow: /keystatic
 Disallow: /keystatic/
+
+Sitemap: https://julianboeckmann.de/sitemap.xml

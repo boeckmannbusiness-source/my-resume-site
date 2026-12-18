@@ -1,10 +1,14 @@
 {
-  "rewrites": [
-    { "source": "/keystatic", "destination": "/index.html" },
-    { "source": "/keystatic/:path*", "destination": "/index.html" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
-  ],
+  "buildCommand": "npm run prerender",
+  "outputDirectory": "dist",
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    },
     {
       "source": "/keystatic",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
@@ -13,5 +17,13 @@
       "source": "/keystatic/:path*",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
+  ],
+  "rewrites": [
+    { "source": "/games/refoma/data-privacy", "destination": "/index.html" },
+    { "source": "/games/captain-bean/data-privacy", "destination": "/index.html" },
+    { "source": "/keystatic", "destination": "/index.html" },
+    { "source": "/keystatic/:path*", "destination": "/index.html" },
+    { "source": "/blog", "destination": "/index.html" },
+    { "source": "/blog/:path*", "destination": "/index.html" }
   ]
 }
