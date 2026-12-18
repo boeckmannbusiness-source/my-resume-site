@@ -114,6 +114,19 @@
   }
 }
 
+/* Blog post content */
+@layer components {
+  .blog-prose .product-callout {
+    @apply my-6 p-5 rounded-lg border border-border bg-card;
+    border-left: 3px solid hsl(var(--accent));
+  }
+
+  .blog-prose .product-callout::before {
+    content: attr(label);
+    @apply block mb-1 text-sm font-semibold uppercase tracking-wide text-accent;
+  }
+}
+
 /* Animations */
 @keyframes fade-up {
   from {

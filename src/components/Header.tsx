@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import LanguageToggle from "./LanguageToggle";
@@ -14,6 +15,7 @@ const Header = () => {
     { label: t("nav.skills"), href: "/#skills" },
     { label: t("nav.services"), href: "/#services" },
     { label: t("nav.education"), href: "/#education" },
+    { label: t("nav.blog"), href: "/blog" },
     { label: t("nav.contact"), href: "/#contact" },
   ];
 
@@ -29,12 +31,21 @@ const Header = () => {
           <ul className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
               <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors link-underline"
-                >
-                  {item.label}
-                </a>
+                {item.href.startsWith("/blog") ? (
+                  <Link
+                    to={item.href}
+                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors link-underline"
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    href={item.href}
+                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors link-underline"
+                  >
+                    {item.label}
+                  </a>
+                )}
               </li>
             ))}
             <li>
@@ -60,13 +71,23 @@ const Header = () => {
           <ul className="md:hidden mt-4 pb-4 space-y-4">
             {navItems.map((item) => (
               <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="block text-muted-foreground hover:text-foreground transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
+                {item.href.startsWith("/blog") ? (
+                  <Link
+                    to={item.href}
+                    className="block text-muted-foreground hover:text-foreground transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    href={item.href}
+                    className="block text-muted-foreground hover:text-foreground transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                )}
               </li>
             ))}
           </ul>

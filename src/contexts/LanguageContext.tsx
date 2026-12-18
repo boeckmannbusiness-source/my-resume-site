@@ -17,6 +17,7 @@ const translations = {
     "nav.skills": "Skills",
     "nav.services": "Services",
     "nav.education": "Education",
+    "nav.blog": "Blog",
     "nav.contact": "Contact",
     
     // Hero
@@ -110,6 +111,16 @@ const translations = {
     "footer.crafted": "Crafted with care",
     "footer.impressum": "Imprint",
 
+    // Blog
+    "blog.label": "Insights",
+    "blog.title": "Blog",
+    "blog.intro": "Notes on performance marketing, tracking, and growth across the DACH region.",
+    "blog.empty": "No posts yet.",
+    "blog.readMore": "Read more",
+    "blog.back": "Back to Blog",
+    "blog.loading": "Loading post…",
+    "blog.notFound": "Post not found",
+
     // Impressum
     "impressum.title": "Imprint",
     "impressum.back": "Back to Home",
@@ -189,6 +200,7 @@ const translations = {
     "nav.skills": "Fähigkeiten",
     "nav.services": "Leistungen",
     "nav.education": "Ausbildung",
+    "nav.blog": "Blog",
     "nav.contact": "Kontakt",
     
     // Hero
@@ -281,6 +293,16 @@ const translations = {
     "footer.rights": "Alle Rechte vorbehalten.",
     "footer.crafted": "Mit Sorgfalt erstellt",
     "footer.impressum": "Impressum",
+
+    // Blog
+    "blog.label": "Einblicke",
+    "blog.title": "Blog",
+    "blog.intro": "Notizen zu Performance Marketing, Tracking und Wachstum in der DACH-Region.",
+    "blog.empty": "Noch keine Beiträge.",
+    "blog.readMore": "Weiterlesen",
+    "blog.back": "Zurück zum Blog",
+    "blog.loading": "Beitrag wird geladen…",
+    "blog.notFound": "Beitrag nicht gefunden",
 
     // Impressum
     "impressum.title": "Impressum",

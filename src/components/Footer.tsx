@@ -20,6 +20,12 @@ const Footer = () => {
               {t("nav.services")}
             </Link>
             <Link
+              to="/blog"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors link-underline"
+            >
+              {t("nav.blog")}
+            </Link>
+            <Link
               to="/impressum"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors link-underline"
             >

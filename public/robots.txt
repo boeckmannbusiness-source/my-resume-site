@@ -1,14 +1,24 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /keystatic
+Disallow: /keystatic/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /keystatic
+Disallow: /keystatic/
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /keystatic
+Disallow: /keystatic/
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /keystatic
+Disallow: /keystatic/
 
 User-agent: *
 Allow: /
+Disallow: /keystatic
+Disallow: /keystatic/
