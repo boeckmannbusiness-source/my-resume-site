@@ -27,6 +27,10 @@ export default config({
           label: 'SEO Description',
           multiline: true,
         }),
+        draft: fields.checkbox({
+          label: 'Draft',
+          description: 'Hide this post from /blog until it is ready to publish.',
+        }),
       },
     }),
   },

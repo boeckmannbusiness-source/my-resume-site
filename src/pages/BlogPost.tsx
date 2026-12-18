@@ -72,6 +72,10 @@ const BlogPost = () => {
       .then((raw) => {
         if (cancelled) return;
         const parsed = parseMarkdocPost(raw);
+        if (parsed.attributes.draft === true) {
+          setStatus('not-found');
+          return;
+        }
         setPost({ attributes: parsed.attributes, html: parsed.html });
         setStatus('ready');
       })
@@ -177,7 +181,7 @@ const BlogPost = () => {
           )}
 
           <div
-            className="blog-prose prose prose-neutral max-w-none prose-headings:font-serif prose-headings:text-foreground prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground prose-a:text-accent"
+            className="blog-prose prose prose-neutral max-w-none prose-headings:font-serif prose-headings:text-foreground prose-h2:text-3xl prose-h2:leading-snug prose-h3:text-xl prose-p:text-foreground/80 prose-li:text-foreground/80 prose-blockquote:text-foreground/80 prose-strong:text-foreground prose-a:font-medium prose-a:text-foreground prose-a:decoration-accent prose-a:underline-offset-4 prose-a:hover:text-accent"
             dangerouslySetInnerHTML={{ __html: post.html }}
           />
         </article>

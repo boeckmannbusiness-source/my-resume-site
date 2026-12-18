@@ -36,6 +36,8 @@ function readPosts() {
 
       const raw = fs.readFileSync(file, 'utf8');
       const { attributes } = fm(raw);
+      // Drafts stay in src/content/posts but are hidden from the public index.
+      if (attributes.draft === true) return null;
       const publishedAt = toDateString(attributes.publishedAt);
 
       return {

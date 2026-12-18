@@ -23,4 +23,5 @@ export interface BlogPostFrontmatter {
   category?: string;
   seoTitle?: string;
   seoDescription?: string;
+  draft?: boolean;
 }
