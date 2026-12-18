@@ -119,6 +119,17 @@
 
 /* Blog post content */
 @layer components {
+  .blog-prose h2 {
+    @apply mt-14 mb-6 pb-3 text-3xl md:text-4xl leading-tight font-bold text-foreground;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+
+  .blog-prose h3 {
+    @apply mt-9 mb-3 text-xl md:text-2xl leading-snug font-bold text-foreground;
+    padding-left: 0.85rem;
+    border-left: 3px solid hsl(var(--accent));
+  }
+
   .blog-prose .product-callout {
     @apply my-6 p-5 rounded-lg border border-border bg-card;
     border-left: 3px solid hsl(var(--accent));
