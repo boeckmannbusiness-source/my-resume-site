@@ -6,6 +6,8 @@ const STORAGE_KEY = "jb-language";
 
 const getInitialLanguage = (): Language => {
   if (typeof window === "undefined") return "en";
+  const pathname = window.location.pathname;
+  if (pathname === "/de" || pathname.startsWith("/de/")) return "de";
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     return stored === "de" || stored === "en" ? stored : "en";

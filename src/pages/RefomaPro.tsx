@@ -25,7 +25,9 @@ import {
 } from "@/content/gamesContent";
 import {
   GAMES_PATH,
+  REFOMA_ALTERNATES,
   REFOMA_CANONICAL,
+  REFOMA_DE_CANONICAL,
   REFOMA_IMAGES,
   REFOMA_MANUAL_URL,
   REFOMA_OG_IMAGE,
@@ -45,6 +47,7 @@ const RefomaPro = () => {
   const { language } = useLanguage();
   const content = gamesContent[language].refoma;
   const jsonLd = useMemo(() => buildRefomaJsonLd(language), [language]);
+  const canonical = language === "de" ? REFOMA_DE_CANONICAL : REFOMA_CANONICAL;
   const isDe = language === "de";
 
   useEffect(() => {
@@ -56,13 +59,14 @@ const RefomaPro = () => {
       <Seo
         title={content.seo.title}
         description={content.seo.description}
-        canonical={REFOMA_CANONICAL}
+        canonical={canonical}
         image={REFOMA_OG_IMAGE}
         imageAlt={content.seo.imageAlt}
         imageWidth={REFOMA_IMAGES.featureGraphic.width}
         imageHeight={REFOMA_IMAGES.featureGraphic.height}
         language={language}
         jsonLd={jsonLd}
+        alternates={REFOMA_ALTERNATES}
       />
       <Header />
 

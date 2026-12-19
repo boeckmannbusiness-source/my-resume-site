@@ -9,8 +9,17 @@ export const GOAL_RUSH_URL = "https://goal-rush-idle.lovable.app/";
 
 export const GAMES_PATH = "/games";
 export const REFOMA_PATH = "/games/refoma-pro";
+export const REFOMA_DE_PATH = "/de/games/refoma-pro";
 export const GAMES_CANONICAL = `${SITE_URL}${GAMES_PATH}`;
 export const REFOMA_CANONICAL = `${SITE_URL}${REFOMA_PATH}`;
+export const REFOMA_DE_CANONICAL = `${SITE_URL}${REFOMA_DE_PATH}/`;
+
+/** hreflang alternates for the bilingual REFOMA Pro product page. */
+export const REFOMA_ALTERNATES = [
+  { hreflang: "de", href: REFOMA_DE_CANONICAL },
+  { hreflang: "en", href: REFOMA_CANONICAL },
+  { hreflang: "x-default", href: REFOMA_CANONICAL },
+];
 
 const IMAGE_BASE = "/images/refoma-pro";
 
