@@ -450,6 +450,26 @@ const RefomaPro = () => {
               </div>
             </div>
           </section>
+
+          {!isDe && (
+            <div className="mb-10 flex justify-end">
+              <a
+                href="https://imho.run/mobile"
+                target="_blank"
+                rel="noopener"
+              >
+                <img
+                  src="https://imho.run/badges/fair-mobile-light.svg"
+                  alt="Fair Mobile (No Ads) - imho.run"
+                  width={212}
+                  height={52}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto w-[212px] max-w-full opacity-80 transition-opacity hover:opacity-100"
+                />
+              </a>
+            </div>
+          )}
         </div>
       </main>
       <Footer />
