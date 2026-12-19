@@ -152,7 +152,7 @@ const en: {
       eyebrow: "Featured project",
       name: "REFOMA Pro",
       description:
-        "Retro football manager in pixel look: squad, tactics, transfers, youth, stadium and board across five fictional game worlds.",
+        "Retro football manager in pixel look with free entry on Google Play. You take charge of your own club in five fictional game worlds and plan the season: choose one of six formations, set your starting eleven and manage transfers, contracts, wages, training and youth development. On matchday a live ticker and 40 pixel scenes follow the game, with tactical changes at halftime, up to three substitutes and a newspaper report on goals, cards, injuries and player ratings. Between matchdays you handle sponsors, ticket prices, stadium expansion, finances and loans — in Career mode with board objectives and three difficulty levels, or in Endless mode with no fixed season goal. The game has no coins, no ads and no monetization, can be played offline and is available in five languages.",
       tags: ["In development", "On Google Play", "Pixel Art", "Football Manager"],
       cta: "View REFOMA Pro",
       iconAlt: "REFOMA Pro app icon: pixel-art football goal with a ball and the letter R",
@@ -385,7 +385,7 @@ const de: {
       eyebrow: "Vorgestelltes Projekt",
       name: "REFOMA Pro",
       description:
-        "Retro-Fußballmanager im Pixel-Look: Kader, Taktik, Transfers, Jugend, Stadion und Vorstand in fünf fiktiven Spielwelten.",
+        "Retro-Fußballmanager im Pixel-Look mit kostenlosem Einstieg über Google Play. Du übernimmst deinen eigenen Verein in fünf fiktiven Spielwelten und planst die Saison: Du wählst eine von sechs Formationen, legst die Startelf fest und kümmerst dich um Transfers, Verträge, Gehälter, Training und Jugendentwicklung. Am Spieltag verfolgst du die Partie über einen Live-Ticker und 40 Spielszenen im Pixelstil, mit taktischen Änderungen in der Halbzeit, bis zu drei Auswechslungen und einem Zeitungsbericht zu Toren, Karten, Verletzungen und Spielernoten. Zwischen den Spieltagen verwaltest du Sponsoren, Eintrittspreise, Stadionausbau, Finanzen und Kredite – im Karrieremodus mit Saisonzielen des Vorstands und drei Schwierigkeitsgraden oder im Endlosmodus ohne festes Saisonziel. Das Spiel hat keine Coins, keine Werbung und keine Monetarisierung, ist offline spielbar und in fünf Sprachen verfügbar.",
       tags: ["In Entwicklung", "Bei Google Play", "Pixel-Art", "Fußballmanager"],
       cta: "REFOMA Pro ansehen",
       iconAlt: "REFOMA-Pro-App-Icon: Pixel-Art-Fußballtor mit Ball und dem Buchstaben R",
