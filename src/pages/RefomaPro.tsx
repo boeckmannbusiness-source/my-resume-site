@@ -456,7 +456,22 @@ const RefomaPro = () => {
           </section>
 
           {!isDe && (
-            <div className="mb-10 flex justify-end">
+            <div className="mb-10 flex flex-wrap items-center justify-end gap-4">
+              <a
+                href="https://bentavo.com/app/android/de.jbgames.refomapro/refoma-pro-soccer-manager"
+                target="_blank"
+                rel="noopener"
+              >
+                <img
+                  src="https://bentavo.com/badge/android/de.jbgames.refomapro.svg"
+                  alt="No subscription — on Bentavo"
+                  width={200}
+                  height={54}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto w-[200px] max-w-full opacity-80 transition-opacity hover:opacity-100"
+                />
+              </a>
               <a
                 href="https://imho.run/mobile"
                 target="_blank"
