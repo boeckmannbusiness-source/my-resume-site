@@ -1,10 +1,10 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { LanguageProvider } from "@/contexts/LanguageContext";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { LanguageProvider, useLanguage } from "@/contexts/LanguageContext";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Imprint from "./pages/Imprint";
@@ -20,6 +20,20 @@ const KeystaticAdmin = lazy(() => import("./pages/KeystaticAdmin"));
 
 const queryClient = new QueryClient();
 
+/** German-prefixed routes always render in German, independent of the stored preference. */
+const RouteLanguageSync = () => {
+  const { pathname } = useLocation();
+  const { setLanguage } = useLanguage();
+
+  useEffect(() => {
+    if (pathname === "/de" || pathname.startsWith("/de/")) {
+      setLanguage("de");
+    }
+  }, [pathname, setLanguage]);
+
+  return null;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <LanguageProvider>
@@ -27,6 +41,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <RouteLanguageSync />
           <Suspense fallback={null}>
             <Routes>
               <Route path="/" element={<Index />} />
@@ -43,6 +58,7 @@ const App = () => (
               />
               <Route path="/games" element={<Games />} />
               <Route path="/games/refoma-pro" element={<RefomaPro />} />
+              <Route path="/de/games/refoma-pro" element={<RefomaPro />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/keystatic/*" element={<KeystaticAdmin />} />

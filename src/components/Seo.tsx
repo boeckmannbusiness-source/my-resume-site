@@ -10,6 +10,7 @@ interface SeoProps {
   imageHeight?: number;
   language: "en" | "de";
   jsonLd?: object[];
+  alternates?: Array<{ hreflang: string; href: string }>;
 }
 
 const upsertMeta = (attribute: "name" | "property", key: string, content: string) => {
@@ -58,6 +59,9 @@ const restoreHomeHead = () => {
   document.head
     .querySelectorAll('script[data-seo-jsonld="true"]')
     .forEach((node) => node.remove());
+  document.head
+    .querySelectorAll('link[data-seo-alternate="true"]')
+    .forEach((node) => node.remove());
 };
 
 const upsertCanonical = (href: string) => {
@@ -80,6 +84,7 @@ const Seo = ({
   imageHeight,
   language,
   jsonLd = [],
+  alternates = [],
 }: SeoProps) => {
   useEffect(() => {
     document.title = title;
@@ -116,6 +121,19 @@ const Seo = ({
       script.textContent = JSON.stringify(data);
       document.head.appendChild(script);
     });
+
+    document.head
+      .querySelectorAll('link[data-seo-alternate="true"]')
+      .forEach((node) => node.remove());
+
+    alternates.forEach((alternate) => {
+      const link = document.createElement("link");
+      link.rel = "alternate";
+      link.hreflang = alternate.hreflang;
+      link.href = alternate.href;
+      link.dataset.seoAlternate = "true";
+      document.head.appendChild(link);
+    });
   }, [
     title,
     description,
@@ -126,6 +144,7 @@ const Seo = ({
     imageHeight,
     language,
     jsonLd,
+    alternates,
   ]);
 
   useEffect(() => {

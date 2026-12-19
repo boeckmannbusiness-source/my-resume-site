@@ -1,6 +1,7 @@
 import {
   GAMES_CANONICAL,
   REFOMA_CANONICAL,
+  REFOMA_DE_CANONICAL,
   REFOMA_MANUAL_URL,
   REFOMA_OG_IMAGE,
   REFOMA_PLAY_STORE_URL,
@@ -403,7 +404,7 @@ const de: {
     seo: {
       title: "REFOMA Pro – Retro-Fußballmanager | Julian Böckmann",
       description:
-        "REFOMA Pro ist ein Retro-Fußballmanager im Pixel-Look: Kader, Taktik, Transfers, Jugend, Stadion und Vorstand in fünf Spielwelten. Jetzt für Android bei Google Play verfügbar.",
+        "REFOMA Pro ist ein Retro-Fußballmanager im Pixel-Look für Android: Kader, Taktik, Transfers, Jugend, Stadion und Vorstand in fünf Spielwelten.",
       imageAlt: "REFOMA-Pro-Feature-Grafik mit Pixel-Logo und drei Spielbildschirmen",
     },
     breadcrumb: {
@@ -412,7 +413,7 @@ const de: {
       current: "REFOMA Pro",
     },
     hero: {
-      badges: ["In Entwicklung", "Android – verfügbar"],
+      badges: ["Android – verfügbar", "Entwicklung läuft weiter"],
       h1: "REFOMA Pro – der Retro-Fußballmanager",
       subline:
         "Manager-Simulation im Pixel-Look: Kader, Taktik, Transfers, Jugend, Stadion und Vorstand – mit Karriere- und Endlos-Modus in fünf Spielwelten.",
@@ -603,9 +604,10 @@ export const gamesContent: Record<ContentLanguage, { games: GamesIndexContent; r
   de,
 };
 
-/** Builds the JSON-LD blocks for /games/refoma-pro in the active language. */
+/** Builds the JSON-LD blocks for /games/refoma-pro and /de/games/refoma-pro. */
 export function buildRefomaJsonLd(language: ContentLanguage) {
   const content = gamesContent[language].refoma;
+  const canonical = language === "de" ? REFOMA_DE_CANONICAL : REFOMA_CANONICAL;
 
   const videoGame = {
     "@context": "https://schema.org",
@@ -616,7 +618,7 @@ export function buildRefomaJsonLd(language: ContentLanguage) {
     inLanguage: content.structuredData.inLanguage,
     gamePlatform: ["Android"],
     image: REFOMA_OG_IMAGE,
-    url: REFOMA_CANONICAL,
+    url: canonical,
     sameAs: [REFOMA_PLAY_STORE_URL],
     author: {
       "@type": "Person",
@@ -664,7 +666,7 @@ export function buildRefomaJsonLd(language: ContentLanguage) {
         "@type": "ListItem",
         position: 3,
         name: content.breadcrumb.current,
-        item: REFOMA_CANONICAL,
+        item: canonical,
       },
     ],
   };

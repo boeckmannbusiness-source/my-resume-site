@@ -18,6 +18,9 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ],
+  "redirects": [
+    { "source": "/de/games/refoma-pro", "destination": "/de/games/refoma-pro/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/games/refoma/data-privacy", "destination": "/index.html" },
     { "source": "/games/captain-bean/data-privacy", "destination": "/index.html" },

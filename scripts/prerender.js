@@ -15,6 +15,7 @@ const ROUTES = [
   '/imprint',
   '/games',
   '/games/refoma-pro',
+  '/de/games/refoma-pro',
   '/games/refoma/data-privacy',
   '/games/captain-bean/data-privacy',
 ];
