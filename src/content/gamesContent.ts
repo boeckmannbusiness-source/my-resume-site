@@ -169,9 +169,9 @@ const en: {
   },
   refoma: {
     seo: {
-      title: "REFOMA Pro – Retro Football Manager | Julian Böckmann",
+      title: "REFOMA Pro – Retro Soccer Manager for Android | Julian Böckmann",
       description:
-        "REFOMA Pro is a retro football manager in pixel look: squad, tactics, transfers, youth, stadium and board across five fictional worlds. Available now on Google Play for Android.",
+        "REFOMA Pro is a retro soccer manager for Android in pixel art: squad, tactics, transfers, youth, stadium and board across five fictional worlds. Free on Google Play, no ads, playable offline.",
       imageAlt: "REFOMA Pro feature graphic showing the pixel logo and three game screens",
     },
     breadcrumb: {
@@ -347,6 +347,11 @@ const en: {
           answerBefore:
             "REFOMA Pro is available now for Android on Google Play. Development continues with updates.",
         },
+        {
+          question: "What inspired REFOMA Pro?",
+          answerBefore:
+            "REFOMA Pro takes inspiration from classic 1990s football managers such as Bundesliga Manager Professional (BMP), known in English as The Manager. It is an independent game with fictional worlds, clubs and players.",
+        },
       ],
     },
     cta: {
@@ -402,9 +407,9 @@ const de: {
   },
   refoma: {
     seo: {
-      title: "REFOMA Pro – Retro-Fußballmanager | Julian Böckmann",
+      title: "REFOMA Pro – Retro-Fußballmanager für Android | Julian Böckmann",
       description:
-        "REFOMA Pro ist ein Retro-Fußballmanager im Pixel-Look für Android: Kader, Taktik, Transfers, Jugend, Stadion und Vorstand in fünf Spielwelten.",
+        "REFOMA Pro ist ein Retro-Fußballmanager für Android im Pixel-Look: Kader, Taktik, Transfers, Jugend, Stadion und Vorstand in fünf Spielwelten. Kostenlos bei Google Play, ohne Werbung, offline spielbar.",
       imageAlt: "REFOMA-Pro-Feature-Grafik mit Pixel-Logo und drei Spielbildschirmen",
     },
     breadcrumb: {
@@ -580,6 +585,11 @@ const de: {
           question: "Wann erscheint das Spiel?",
           answerBefore:
             "REFOMA Pro ist ab sofort für Android bei Google Play verfügbar. Die Entwicklung läuft mit Updates weiter.",
+        },
+        {
+          question: "Was hat REFOMA Pro inspiriert?",
+          answerBefore:
+            "REFOMA Pro orientiert sich an klassischen Fußball-Managern der 1990er-Jahre wie dem Bundesliga Manager Professional (BMP), der im Englischen als The Manager bekannt war. Es ist ein eigenständiges Spiel mit fiktiven Welten, Vereinen und Spielern.",
         },
       ],
     },
