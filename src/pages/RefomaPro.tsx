@@ -455,6 +455,19 @@ const RefomaPro = () => {
             </div>
           </section>
 
+          <div className="mb-10">
+            <Link
+              to={
+                isDe
+                  ? "/blog/refoma-pro-retro-fussballmanager"
+                  : "/blog/refoma-pro-retro-soccer-manager"
+              }
+              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:opacity-70 transition-opacity link-underline"
+            >
+              {isDe ? "Blogartikel lesen" : "Read the blog post"} →
+            </Link>
+          </div>
+
           {!isDe && (
             <div className="mb-10 flex flex-wrap items-center justify-end gap-4">
               <a

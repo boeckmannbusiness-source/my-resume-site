@@ -1,5 +1,29 @@
 [
   {
+    "slug": "refoma-pro-retro-fussballmanager",
+    "entry": {
+      "title": "REFOMA Pro: Retro-Fußballmanager für Android im Pixel-Look",
+      "excerpt": "REFOMA Pro ist ein Retro-Fußballmanager für Android im Pixel-Look: Kader, Taktik, Transfers, Jugend, Stadion und Finanzen in fünf fiktiven Spielwelten. Kostenlos bei Google Play, ohne Coins, ohne Werbung.",
+      "publishedAt": "2026-12-22",
+      "updatedAt": "2026-12-22",
+      "coverImage": "/images/refoma-pro/feature-graphic.webp",
+      "author": "Julian Böckmann",
+      "category": "Spiele"
+    }
+  },
+  {
+    "slug": "refoma-pro-retro-soccer-manager",
+    "entry": {
+      "title": "REFOMA Pro: Retro Soccer Manager for Android in Pixel Art",
+      "excerpt": "REFOMA Pro is a retro soccer manager for Android in pixel art: squad, tactics, transfers, youth, stadium and finances across five fictional worlds. Free on Google Play, with no coins and no ads.",
+      "publishedAt": "2026-12-22",
+      "updatedAt": "2026-12-22",
+      "coverImage": "/images/refoma-pro/feature-graphic.webp",
+      "author": "Julian Böckmann",
+      "category": "Games"
+    }
+  },
+  {
     "slug": "clean-tracking-basics",
     "entry": {
       "title": "Why Clean Tracking Is the Base of Every ROAS Decision",
