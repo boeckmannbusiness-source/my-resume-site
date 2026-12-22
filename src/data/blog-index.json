@@ -1,5 +1,17 @@
 [
   {
+    "slug": "bundesliga-manager-professional-bmp-inspiration",
+    "entry": {
+      "title": "Bundesliga Manager Professional (BMP) und The Manager: Die Inspiration für REFOMA Pro",
+      "excerpt": "Bundesliga Manager Professional (BMP), im Englischen als The Manager bekannt, ist ein Klassiker der 1990er. Geschichte, Gameplay und wie das Spiel REFOMA Pro auf Android inspiriert hat.",
+      "publishedAt": "2026-12-22",
+      "updatedAt": "2026-12-22",
+      "coverImage": "/images/refoma-pro/feature-graphic.webp",
+      "author": "Julian Böckmann",
+      "category": "Games"
+    }
+  },
+  {
     "slug": "refoma-pro-retro-fussballmanager",
     "entry": {
       "title": "REFOMA Pro: Retro-Fußballmanager für Android im Pixel-Look",
@@ -16,6 +28,18 @@
     "entry": {
       "title": "REFOMA Pro: Retro Soccer Manager for Android in Pixel Art",
       "excerpt": "REFOMA Pro is a retro soccer manager for Android in pixel art: squad, tactics, transfers, youth, stadium and finances across five fictional worlds. Free on Google Play, with no coins and no ads.",
+      "publishedAt": "2026-12-22",
+      "updatedAt": "2026-12-22",
+      "coverImage": "/images/refoma-pro/feature-graphic.webp",
+      "author": "Julian Böckmann",
+      "category": "Games"
+    }
+  },
+  {
+    "slug": "the-manager-football-manager-inspiration",
+    "entry": {
+      "title": "The Manager: The 1990s Football Manager That Inspired REFOMA Pro",
+      "excerpt": "The Manager, the English version of Bundesliga Manager Professional (BMP), is a 1990s football manager classic. Its history, its gameplay and how it inspired REFOMA Pro on Android.",
       "publishedAt": "2026-12-22",
       "updatedAt": "2026-12-22",
       "coverImage": "/images/refoma-pro/feature-graphic.webp",
